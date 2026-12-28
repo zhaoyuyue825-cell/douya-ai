@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>豆芽AI · 注册码管理</title>
+  <style>
+    :root{--bg:#080d18;--panel:#101827;--panel2:#151f31;--line:#263248;--text:#f5f7fb;--muted:#94a3b8;--primary:#35d07f;--primary2:#19a861;--danger:#fb7185;--warn:#fbbf24;--info:#60a5fa;--radius:16px;--shadow:0 18px 48px rgba(0,0,0,.3)}
+    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;font:14px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text);background:radial-gradient(circle at 90% 0,rgba(53,208,127,.12),transparent 30rem),linear-gradient(160deg,#080d18,#0b1220 65%,#080d18)}
+    button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{width:min(1480px,100%);margin:auto;padding:24px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);padding:32px;border:1px solid var(--line);border-radius:24px;background:rgba(16,24,39,.92);box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#03140b;font-size:22px;font-weight:900;box-shadow:0 10px 30px rgba(53,208,127,.22)}h1,h2,p{margin:0}.brand h1{font-size:20px}.muted{color:var(--muted)}.login-card>.muted{margin:18px 0 22px}
+    .field{display:grid;gap:8px;margin-bottom:15px}.field label{font-weight:700;color:#dbe4f1}.control{width:100%;height:44px;border:1px solid var(--line);border-radius:11px;padding:0 13px;color:var(--text);background:#0b1322;outline:none;transition:.18s}.control:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(53,208,127,.12)}
+    .btn{border:1px solid var(--line);border-radius:10px;min-height:38px;padding:8px 13px;color:var(--text);background:#182235;transition:.18s;white-space:nowrap}.btn:hover:not(:disabled){transform:translateY(-1px);border-color:#3a4963;background:#1e2b41}.btn:disabled{opacity:.48;cursor:not-allowed}.btn-primary{border-color:transparent;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#03140b;font-weight:800}.btn-danger{border-color:rgba(251,113,133,.38);color:#fecdd3;background:rgba(251,113,133,.1)}.btn-warn{border-color:rgba(251,191,36,.4);color:#fde68a;background:rgba(251,191,36,.09)}.login-card .btn{width:100%;margin-top:4px;min-height:46px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(16,24,39,.88);box-shadow:var(--shadow)}.userbox{display:flex;align-items:center;gap:10px;color:var(--muted)}.userbox strong{color:var(--text)}
+    .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{position:relative;overflow:hidden;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,var(--panel2),var(--panel));box-shadow:0 10px 30px rgba(0,0,0,.16)}.stat:after{content:"";position:absolute;width:72px;height:72px;border-radius:50%;right:-20px;top:-22px;background:var(--accent);opacity:.12}.stat-label{color:var(--muted);font-weight:700}.stat-value{font-size:29px;font-weight:900;margin-top:6px}.layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:var(--radius);background:rgba(16,24,39,.92);box-shadow:0 12px 34px rgba(0,0,0,.18)}.card-head{padding:17px 18px;border-bottom:1px solid var(--line)}.card-head h2{font-size:17px}.card-body{padding:18px}.hint{font-size:12px;color:var(--muted);margin-top:10px;padding:10px 12px;border-radius:10px;background:#0a1220;border:1px solid #202c40}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .wide{grid-column:1/-1}
+    .table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.filters{display:flex;flex-wrap:wrap;gap:7px}.filter{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);background:#0c1422}.filter.active{color:#062314;border-color:transparent;background:var(--primary);font-weight:800}.table-wrap{overflow:auto;max-height:calc(100vh - 340px)}table{width:100%;border-collapse:collapse;min-width:1120px}th,td{padding:13px 12px;text-align:left;border-bottom:1px solid rgba(38,50,72,.72);vertical-align:top}th{position:sticky;top:0;z-index:2;background:#121c2c;color:#b8c4d6;font-size:12px}tbody tr:hover{background:rgba(255,255,255,.018)}.code{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#d9ffe9}.cell-sub{display:block;color:var(--muted);font-size:11px;margin-top:4px;max-width:180px;overflow:hidden;text-overflow:ellipsis}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800}.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.unused{color:#a5b4fc;background:rgba(129,140,248,.11)}.active{color:#6ee7b7;background:rgba(52,211,153,.11)}.expired{color:#fcd34d;background:rgba(251,191,36,.11)}.revoked{color:#fda4af;background:rgba(251,113,133,.11)}.actions{display:flex;flex-wrap:wrap;gap:6px}.actions .btn{min-height:32px;padding:5px 9px;font-size:12px}.empty{padding:50px 16px!important;text-align:center;color:var(--muted)}
+    .toast{position:fixed;right:20px;bottom:20px;z-index:50;max-width:min(420px,calc(100vw - 40px));padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#172235;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}.toast.error{border-color:rgba(251,113,133,.5);color:#fecdd3}.modal-mask{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:18px;background:rgba(2,6,14,.72);backdrop-filter:blur(7px)}.modal{width:min(470px,100%);padding:22px;border:1px solid var(--line);border-radius:18px;background:#111a2a;box-shadow:var(--shadow)}.modal h2{margin-bottom:9px}.modal p{color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+    @media(max-width:980px){.shell{padding:14px}.layout{grid-template-columns:1fr}.table-wrap{max-height:none}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.login-card{padding:24px 20px}.topbar{align-items:flex-start}.brand-mark{width:38px;height:38px}.brand h1{font-size:17px}.userbox{flex-direction:column;align-items:flex-end;gap:5px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:23px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.table-toolbar{align-items:flex-start;flex-direction:column}.filters{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.filter{padding:7px 4px}.card-body{padding:14px}}
+  </style>
+</head>
+<body>
+  <section id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="brand"><div class="brand-mark">芽</div><div><h1>注册码管理</h1><p class="muted">豆芽AI 软件授权中心</p></div></div>
+      <p class="muted">仅限管理员登录，用于生成、强制解绑和作废注册码。</p>
+      <div class="field"><label for="adminUser">管理员账号</label><input id="adminUser" class="control" autocomplete="username" required placeholder="请输入管理员账号" value="admin"></div>
+      <div class="field"><label for="adminPwd">密码</label><input id="adminPwd" class="control" type="password" autocomplete="current-password" required placeholder="请输入密码"></div>
+      <button id="loginBtn" class="btn btn-primary" type="submit">登录管理中心</button>
+    </form>
+  </section>
+
+  <main id="adminView" class="shell hidden">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">芽</div><div><h1>注册码管理中心</h1><p class="muted">授权、设备绑定与有效期管理</p></div></div>
+      <div class="userbox"><span>当前账号：<strong id="username">-</strong></span><button id="logoutBtn" class="btn">退出</button></div>
+    </header>
+
+    <section class="stats">
+      <article class="stat" style="--accent:#60a5fa"><div class="stat-label">注册码总数</div><div id="statTotal" class="stat-value">0</div></article>
+      <article class="stat" style="--accent:#35d07f"><div class="stat-label">已激活</div><div id="statActive" class="stat-value">0</div></article>
+      <article class="stat" style="--accent:#a5b4fc"><div class="stat-label">未使用</div><div id="statUnused" class="stat-value">0</div></article>
+      <article class="stat" style="--accent:#fbbf24"><div class="stat-label">已到期</div><div id="statExpired" class="stat-value">0</div></article>
+      <article class="stat" style="--accent:#fb7185"><div class="stat-label">已作废</div><div id="statRevoked" class="stat-value">0</div></article>
+    </section>
+
+    <section class="layout">
+      <aside class="card">
+        <div class="card-head"><h2>生成注册码</h2><p class="muted">先生成未分配注册码，首次激活自动归属用户</p></div>
+        <form id="generateForm" class="card-body">
+          <div class="form-grid">
+            <div class="field wide"><label for="note">备注</label><input id="note" class="control" maxlength="500" placeholder="例如：客户名称或订单号"></div>
+            <div class="field"><label for="duration">有效期</label><select id="duration" class="control"><option value="1d">1天</option><option value="1w">1周</option><option value="1m" selected>1个月</option><option value="1y">1年</option></select></div>
+            <div class="field"><label for="count">数量</label><input id="count" class="control" type="number" min="1" max="100" value="1" required></div>
+          </div>
+          <button id="generateBtn" class="btn btn-primary" type="submit" style="width:100%">立即生成</button>
+          <div class="hint">注册码首次激活时，用户需要填写豆芽账号和密码。用户自己解绑会从归属账号余额扣除10元；管理员可在右侧列表点「强制解绑」免费解绑，不扣用户余额。</div>
+        </form>
+      </aside>
+
+      <section class="card">
+        <div class="table-toolbar">
+          <div class="filters" id="filters">
+            <button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="unused">未使用</button><button class="filter" data-filter="active">已激活</button><button class="filter" data-filter="expired">已到期</button><button class="filter" data-filter="revoked">已作废</button>
+          </div>
+          <button id="refreshBtn" class="btn">刷新列表</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>注册码</th><th>备注</th><th>归属账号</th><th>绑定主机</th><th>有效期</th><th>生成时间</th><th>激活时间</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="licenseRows"><tr><td colspan="9" class="empty">正在加载…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="confirmMask" class="modal-mask hidden"><div class="modal"><h2 id="confirmTitle">请确认</h2><p id="confirmText"></p><div class="modal-actions"><button id="confirmCancel" class="btn">取消</button><button id="confirmOk" class="btn btn-danger">确认</button></div></div></div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function(){
+      "use strict";
+      var PB = window.location.origin + "/__pb";
+      var PWD_KEY = "douya_license_admin_pwd";
+      var items = [];
+      var counts = { unused: 0, active: 0, expired: 0, revoked: 0 };
+      var currentFilter = "all";
+      var pendingConfirm = null;
+      var $ = function(id){ return document.getElementById(id); };
+      function escapeHtml(value){ return String(value == null ? "" : value).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];}); }
+      function fmtDate(value){ if(!value) return "-"; var d=new Date(value); return isNaN(d.getTime())?"-":d.toLocaleString("zh-CN",{hour12:false}); }
+      function durationText(value){ return ({"1d":"1天","1w":"1周","1m":"1个月","1y":"1年"})[value] || value || "-"; }
+      function statusText(value){ return ({unused:"未使用",active:"已激活",revoked:"已作废",expired:"已到期"})[value] || value || "未知"; }
+      function showToast(message,error){ var el=$("toast"); el.textContent=message; el.className="toast show"+(error?" error":""); clearTimeout(showToast.timer); showToast.timer=setTimeout(function(){el.className="toast";},3200); }
+      function setBusy(button,busy,text){ if(!button)return; if(!button.dataset.label)button.dataset.label=button.textContent; button.disabled=busy; button.textContent=busy?text:button.dataset.label; }
+      async function request(path,options){
+        options=options||{}; var headers={"Content-Type":"application/json"}; var pwd=localStorage.getItem(PWD_KEY)||""; if(pwd)headers["x-admin-password"]=pwd;
+        var response=await fetch(PB+path,{method:options.method||"GET",headers:headers,cache:"no-store",body:options.body?JSON.stringify(options.body):undefined});
+        var data={}; try{data=await response.json();}catch(ignore){}
+        if(response.status===401){ logout(); throw new Error("管理密码错误或已失效，请重新登录"); }
+        if(!response.ok || data.ok===false)throw new Error(data.message||data.error||("请求失败（"+response.status+"）"));
+        return data;
+      }
+      function showAdmin(){ $("loginView").classList.add("hidden"); $("adminView").classList.remove("hidden"); $("username").textContent="管理员"; loadList(); }
+      function logout(){ localStorage.removeItem(PWD_KEY); $("adminView").classList.add("hidden"); $("loginView").classList.remove("hidden"); $("adminPwd").value=""; }
+      function renderStats(){ $("statTotal").textContent=items.length; $("statActive").textContent=counts.active||0; $("statUnused").textContent=counts.unused||0; $("statExpired").textContent=counts.expired||0; $("statRevoked").textContent=counts.revoked||0; }
+      function renderRows(){
+        var list=items.filter(function(x){ if(currentFilter==="all")return true; return x.status===currentFilter; });
+        if(!list.length){ $("licenseRows").innerHTML='<tr><td colspan="9" class="empty">暂无符合条件的注册码</td></tr>'; return; }
+        $("licenseRows").innerHTML=list.map(function(x){
+          var canUnbind=x.status==="active"&&x.machine_id; var canRevoke=x.status!=="revoked";
+          return '<tr><td><span class="code">'+escapeHtml(x.code)+'</span><span class="cell-sub">解绑 '+Number(x.unbind_count||0)+' 次</span></td><td>'+escapeHtml(x.note||"-")+'</td><td>'+escapeHtml(x.owner_name||"未分配")+'</td><td>'+escapeHtml(x.machine_id||"-")+'</td><td>'+durationText(x.duration)+'<span class="cell-sub">到期：'+fmtDate(x.expires_at)+'</span></td><td>'+fmtDate(x.generated_at)+'</td><td>'+fmtDate(x.activated_at)+'</td><td><span class="badge '+escapeHtml(x.status)+'">'+statusText(x.status)+'</span></td><td><div class="actions"><button class="btn" data-action="copy" data-code="'+escapeHtml(x.code)+'">复制</button>'+(canUnbind?'<button class="btn btn-warn" data-action="unbind" data-code="'+escapeHtml(x.code)+'">强制解绑</button>':'')+(canRevoke?'<button class="btn btn-danger" data-action="revoke" data-code="'+escapeHtml(x.code)+'">作废</button>':'')+'</div></td></tr>';
+        }).join("");
+      }
+      async function loadList(){ var btn=$("refreshBtn"); setBusy(btn,true,"刷新中…"); try{var qs=currentFilter==="all"?"":("?status="+currentFilter); var data=await request("/api/admin/licenses"+qs); items=data.items||[]; counts=data.counts||{unused:0,active:0,expired:0,revoked:0}; renderStats(); renderRows();}catch(err){showToast(err.message,true); $("licenseRows").innerHTML='<tr><td colspan="9" class="empty">加载失败，请刷新重试</td></tr>';}finally{setBusy(btn,false,"刷新中…");} }
+      function confirmAction(title,text,buttonClass,callback){ $("confirmTitle").textContent=title; $("confirmText").textContent=text; $("confirmOk").className="btn "+buttonClass; pendingConfirm=callback; $("confirmMask").classList.remove("hidden"); }
+      function closeConfirm(){ pendingConfirm=null; $("confirmMask").classList.add("hidden"); }
+      $("loginForm").addEventListener("submit",async function(e){ e.preventDefault(); var account=($("adminUser").value||"").trim(); var pwd=$("adminPwd").value; if(!account){showToast("请输入管理员账号",true);return;} if(!pwd){showToast("请输入密码",true);return;} var btn=$("loginBtn"); setBusy(btn,true,"登录中…"); try{ var resp=await fetch(PB+"/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({account:account,password:pwd})}); var data={}; try{data=await resp.json();}catch(ignore){} if(!resp.ok||data.ok===false)throw new Error(data.message||"账号或密码错误"); localStorage.setItem(PWD_KEY,pwd); showAdmin(); }catch(err){localStorage.removeItem(PWD_KEY); showToast(err.message,true);}finally{setBusy(btn,false,"登录中…");} });
+      $("generateForm").addEventListener("submit",async function(e){ e.preventDefault(); var count=Number($("count").value); if(count<1||count>100){showToast("生成数量必须为1到100",true);return;} var btn=$("generateBtn"); setBusy(btn,true,"生成中…"); try{var data=await request("/api/admin/licenses/generate",{method:"POST",body:{note:$("note").value.trim(),duration:$("duration").value,count:count}}); showToast("已生成 "+data.count+" 个注册码"); await loadList();}catch(err){showToast(err.message,true);}finally{setBusy(btn,false,"生成中…");} });
+      $("filters").addEventListener("click",function(e){var btn=e.target.closest("[data-filter]");if(!btn)return;currentFilter=btn.dataset.filter;document.querySelectorAll(".filter").forEach(function(x){x.classList.toggle("active",x===btn);});loadList();});
+      $("licenseRows").addEventListener("click",function(e){
+        var btn=e.target.closest("[data-action]"); if(!btn)return; var action=btn.dataset.action; var code=btn.dataset.code;
+        if(action==="copy"){navigator.clipboard.writeText(code).then(function(){showToast("注册码已复制");}).catch(function(){var t=document.createElement("textarea");t.value=code;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();showToast("注册码已复制");});return;}
+        if(action==="unbind")confirmAction("确认强制解绑？","将解除 "+code+" 的电脑绑定，管理员强制解绑不扣用户余额，解绑后该码可在有效期内重新绑定。","btn-warn",async function(){await request("/api/admin/licenses/unbind",{method:"POST",body:{code:code}});showToast("已强制解绑");await loadList();});
+        if(action==="revoke")confirmAction("确认作废？","注册码 "+code+" 作废后将无法继续激活，此操作不可恢复。","btn-danger",async function(){await request("/api/admin/licenses/revoke",{method:"POST",body:{code:code}});showToast("注册码已作废");await loadList();});
+      });
+      $("confirmCancel").addEventListener("click",closeConfirm); $("confirmMask").addEventListener("click",function(e){if(e.target===$("confirmMask"))closeConfirm();});
+      $("confirmOk").addEventListener("click",async function(){if(!pendingConfirm)return;var fn=pendingConfirm;var btn=$("confirmOk");setBusy(btn,true,"处理中…");try{await fn();closeConfirm();}catch(err){showToast(err.message,true);}finally{setBusy(btn,false,"处理中…");}});
+      $("logoutBtn").addEventListener("click",logout); $("refreshBtn").addEventListener("click",loadList);
+      if(localStorage.getItem(PWD_KEY))showAdmin();
+    })();
+  </script>
+</body>
+</html>

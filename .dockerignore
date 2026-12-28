@@ -1,0 +1,14 @@
+.git
+.gitignore
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+*.zip
+*.log
+pocketbase/pb_data
+pocketbase/logs
+vibex-local/bin
+project/vibex-capability-keys.json

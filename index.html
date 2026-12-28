@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // 预览/发布子路径自愈：无尾斜杠时相对资源会解析错位导致白屏
+      (function () {
+        try {
+          var path = location.pathname || "/";
+          var m = path.match(/^(\/(?:app-preview|p)\/app-[0-9a-f]{32})(?=\/|$)/i);
+          // 自定义域名下页面路径可能是 /console/...，构建产物的相对资源必须回到站点根目录，
+          // 否则刷新 /console/tokens 会把 ./assets 解析成 /console/assets 而导致白屏。
+          var basePath = m ? (m[1] + "/") : "/";
+          if (m && path === m[1]) {
+            location.replace(basePath + location.search + location.hash);
+            return;
+          }
+          // 有子路径时写入 <base>，保证 ./assets 永远落在站点根目录或应用目录下
+          var b = document.createElement("base");
+          b.href = location.origin + basePath;
+          var first = document.head.firstChild;
+          document.head.insertBefore(b, first);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, shrink-to-fit=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <title>豆芽AI</title>
+    <script>
+      (function () {
+        try {
+          var ua = navigator.userAgent || "";
+          var isMobileUA = /Mobi|Android|iPhone|iPad|iPod|Windows Phone|MicroMessenger|QQ\/|AlipayClient|XiaoMi\/|OPPO|Vivo|HarmonyOS|Mobile/i.test(ua);
+          var w = Math.min(window.innerWidth || 9999, screen.width || 9999, document.documentElement.clientWidth || 9999);
+          if (isMobileUA || w < 1280) {
+            document.documentElement.classList.add("force-mobile");
+            document.documentElement.classList.remove("force-desktop");
+          } else {
+            document.documentElement.classList.add("force-desktop");
+            document.documentElement.classList.remove("force-mobile");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; background:#ededed; color:#1a1a1a; }
+      #root { min-height: 100vh; width: 100%; overflow-x: hidden; background:#ededed; }
+      .boot-fallback { min-height:100vh; display:grid; place-items:center; font-family:system-ui,sans-serif; color:#444; }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="boot-fallback">页面加载中…</div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
