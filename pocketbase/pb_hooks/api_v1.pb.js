@@ -35,66 +35,50 @@ routerAdd("GET", "/v1/models", function (e) {
     // 均为 mini/480p 档口径（2026-11-19 上游渠道列表截图；标准/Fast 档与高分辨率按上游实付上浮）。
     // 按秒计费、数量 1~50 成倍；售价以站长「模型定价」每秒售价为准（needFixed 守卫未定价拒调用），
     // 结算按上游实付 1:1 多退少补。
-    "omni-seedance20-lmv": { kind: "video", base: 0, cn: "Seedance 2.0 官方直连 LMV 渠道" },
-    "omni-seedance20-tpr": { kind: "video", base: 0, cn: "Seedance 2.0 官方直连 TPR 渠道" },
-    // GT IMAGE 2.6 SUNB（2026-11-18 上架；上游 gt-image-2.6-sunburst，旧 ID gpt-image-2.6-sunburst）：
-    // GT 2.6 代高端生图，文生图/图编辑/多图融合，1K/2K/4K。站长指定只同步全能直连（zqpl）渠道，RH/贰春不建条目。
-    // base 0 占位，售价走站长定价（needFixed 守卫未定价拒调用），结算按上游实付 1:1 多退少补。
+    "omni-seedance20-lmv": { kind: "video", base: 0, cn: "Seedance 2.0 视频（标准版 A）" },
+    "omni-seedance20-tpr": { kind: "video", base: 0, cn: "Seedance 2.0 视频（标准版 B）" },
+    // GT IMAGE 2.6 SUNB
     "omni-gtimg26-sunburst": { kind: "image", base: 0, cn: "G-2.6 Sunburst 高端生图" },
-    // GT IMAGE 2.6 FLARE（2026-11-18 上架；上游 gt-image-2.6-flare，旧 ID gpt-image-2.6-flare）：
-    // GT 2.6 代快速版生图，文生图/图编辑/多图融合，1K/2K/4K，参数族与 SUNB 完全一致。
-    // 站长指定只同步全能直连（zqpl）渠道，RH/贰春不建条目。base 0 占位，售价走站长定价
-    // （needFixed 守卫未定价拒调用），结算按上游实付 1:1 多退少补。
+    // GT IMAGE 2.6 FLARE
     "omni-gtimg26-flare": { kind: "image", base: 0, cn: "G-2.6 Flare 快速生图" },
-    // GT 2.6 专属渠道双货号（2026-11-24 上架）：同一批 2.6 模型走 apigoto 专属渠道（站点共享 Key，
-    // 会员无需绑定上游密钥），与 omni- 直连版货号区分、同时在售价目表互不影响。
-    // base 0 占位，售价走站长分档一口价（needFixed 守卫未定价拒调用），一口价结算不随上游浮动。
-    // 2026-11-26 站长要求接回：此前 11-25 目录整理时随非保留平台一并下线，分档售价表数据一直在，原样恢复。
-    "ag-gtimg26-sunburst": { kind: "image", base: 0, cn: "G-2.6 Sunburst 高端生图（专属渠道）" },
-    "ag-gtimg26-flare": { kind: "image", base: 0, cn: "G-2.6 Flare 快速生图（专属渠道）" },
-    // Nano Banana 3（2026年12月接入，专属渠道 1a2.cn 站点共享密钥，Gemini 原生协议）：
-    // 上游按张动态计费 1K 0.095 / 2K~8K 均 0.1，站内按最坏档成本 0.1×2 统一一口价 0.2 元/张（内置价，管理员可覆盖）。
-    "ag-nanobanana3": { kind: "image", base: 0.2, tier: { "1K": 0.2, "2K": 0.2, "4K": 0.2, "8K": 0.2 }, cn: "Nano Banana 3 生图（专属渠道·按张）" },
-    // 视频专属渠道（NovaAPI 协议，站点共享密钥）九货号（2026-11-24 上架）：
-    // 会员无需绑定上游密钥，账户有余额即可下单。base=最低档售价（内置一口价），
-    // 多分辨率货号带 tier 内置售价表——列表展示起步价 + 档位区间。
-    // ===== 新视频专属渠道（lecapi，严格按 api.lecapi.net 上游价 ×1.5 精确核对）=====
-    "lec-vidu-q4": { kind: "video", base: 0.9, tier: { "480p": 0.9, "720p": 1.05, "1080p": 1.2 }, cn: "Vidu Q4 错峰视频（MW 渠道·按次）" },
-    "lec-sd20-fast": { kind: "video", base: 1.5, tier: { "720p": 1.5 }, cn: "Seedance 2.0 快速视频（MW 渠道·按次）" },
+    "ag-gtimg26-sunburst": { kind: "image", base: 0, cn: "G-2.6 Sunburst 高端生图（极速版）" },
+    "ag-gtimg26-flare": { kind: "image", base: 0, cn: "G-2.6 Flare 快速生图（极速版）" },
+    "ag-nanobanana3": { kind: "image", base: 0.2, tier: { "1K": 0.2, "2K": 0.2, "4K": 0.2, "8K": 0.2 }, cn: "Nano Banana 3 生图（按张）" },
+    // ===== 视频与生图模型（严格按上游价 ×1.5 精确核对）=====
+    "lec-vidu-q4": { kind: "video", base: 0.9, tier: { "480p": 0.9, "720p": 1.05, "1080p": 1.2 }, cn: "Vidu Q4 错峰视频（按次）" },
+    "lec-sd20-fast": { kind: "video", base: 1.5, tier: { "720p": 1.5 }, cn: "Seedance 2.0 快速视频（按次）" },
     "lec-minimax-h3-768p": { kind: "video", base: 0.09, cn: "MiniMax H3 特惠视频（768p·按秒）" },
-    "lec-ty-seedance-2-5-1050-flxd": { kind: "video", base: 6, tier: { "480p": 6, "720p": 9 }, cn: "QN 2.5 FLXD 过人脸视频（TY 渠道·按次）" },
-    "lec-aj-wan-3-0": { kind: "video", base: 0.27, tier: { "480p": 0.27, "720p": 0.48, "1080p": 0.915 }, cn: "万相 3.0 视频（AJ 渠道·按秒）" },
-    "lec-ty-nano-banana-3": { kind: "image", base: 0.15, tier: { "1K": 0.15, "2K": 0.15, "4K": 0.18, "8K": 0.45 }, cn: "Nano Banana 3 生图（TY 渠道·1K~8K·按张）" },
-    "lec-mw-midjourney-8-2": { kind: "image", base: 0.3, tier: { "1k": 0.3 }, cn: "Midjourney 8.2 生图（MW 直连渠道·按张）" },
-    "lec-kr-image-2-6-flare": { kind: "image", base: 0.03, tier: { "2k": 0.03, "4k": 0.03 }, cn: "Image 2.6 Flare 生图（KR 直连渠道·按张）" },
-    "lec-vp-seedance-2-5-301010-49": { kind: "video", base: 5.25, tier: { "720p": 5.25 }, cn: "QN 2.5 视频（HC 渠道·720p·按次）" },
-    "lec-mm-seedance-2-5-full": { kind: "video", base: 6.75, tier: { "720p": 6.75 }, cn: "QN 2.5 满血版视频（MM 渠道·720p·按次）" },
-    "lec-jw-qn-2-5-full": { kind: "video", base: 6, tier: { "720p": 6, "1080p": 8.25 }, cn: "QN 2.5 满血版视频（JW 渠道·720p/1080p·按次）" },
-    "lec-vg-qn-2-0-full-933": { kind: "video", base: 1.8, tier: { "720p": 1.8 }, cn: "QN 2.0 满血 933 视频（VG 渠道·按次）" },
-    "lec-mw-vidu-q4": { kind: "video", base: 1.05, tier: { "720p": 1.05, "1080p": 1.5 }, cn: "Vidu Q4 标准版视频（MW 渠道·720p/1080p·按次）" },
-    "lec-c1-qn-2-5-3010": { kind: "video", base: 2.7, tier: { "720p": 2.7 }, cn: "QN 2.5 3010 视频（渠道1·按次）" },
-    "lec-jw-qn-2-5-flash": { kind: "video", base: 3.75, tier: { "720p": 3.75, "1080p": 5.25 }, cn: "QN 2.5 Flash 视频（JW 渠道·按次）" },
-    "lec-jw-qn-2-0-fast": { kind: "video", base: 1.5, tier: { "720p": 1.5 }, cn: "QN 2.0 Fast 视频（JW 渠道·720p·按次）" },
-    "lec-vw-qn-2-0-fast": { kind: "video", base: 1.35, tier: { "720p": 1.35 }, cn: "QN 2.0 Fast 视频（VW 渠道·720p·15秒按次）" },
-    "lec-rs-qn-2-0-fast": { kind: "video", base: 1.5, tier: { "720p": 1.5 }, cn: "QN 2.0 Fast 视频（RS 渠道·720p·按次·支持人脸）" },
-    "lec-mf-video-upscale": { kind: "video", base: 0.0078, tier: { "720p": 0.0078, "1080p": 0.0156, "2k": 0.0312, "4k": 0.06225, "6k": 0.43335, "8k": 0.8667 }, cn: "火山视频超分（MF 渠道·全60档规格·按秒）" },
-    "aliyun-video-superres": { kind: "video", base: 0, cn: "阿里云视频超分（全能渠道·按秒·固定2倍）" },
-    "lec-am-minimax-h3-official": { kind: "video", base: 2.25, tier: { "768p": 2.25, "1440p": 2.25 }, cn: "MiniMax H3 官方版视频（AM 渠道·按次）" },
-    "lec-ld-qn-2-5": { kind: "video", base: 5.25, tier: { "720p": 5.25 }, cn: "QN 2.5 Flash 视频（LD 渠道·720p·按次）" },
-    "lec-ty-wan-3-0-w-1055": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 4.5, "1080p": 6 }, cn: "Wan 3.0 W 1055 视频（TY 渠道·按次）" },
-    "lec-mf-magi-2": { kind: "video", base: 5.25, tier: { "1080p": 5.25 }, cn: "MAGI-2 视频（MVD 渠道·1080p·按次）" },
-    "lec-vg-seedance-2-0-fast-cc": { kind: "video", base: 1.95, cn: "Seedance 2.0 快速视频（VG 渠道·按次）" },
-    "lec-am-seedance-2-0-fast-dola": { kind: "video", base: 1.95, cn: "Seedance 2.0 快速视频（AM 渠道·按次）" },
-    "lec-md-seedance-2-0-900-720p": { kind: "video", base: 1.35, tier: { "720p": 1.35 }, cn: "QN 2.0 900 视频（MD 渠道·720p·按次）" },
-    "gv-gptimage26": { kind: "image", base: 0, cn: "G-2.6 生图（Genvi 渠道·按次）" },
-    // HappyWan 特价（SG 渠道，严格按上游 2.5 / 3 / 4 × 1.5 = 3.75 / 4.5 / 6 元/条）
-    "lec-sg-happywan-sale": { kind: "video", base: 3.75, tier: { "480p": 3.75, "720p": 4.5, "1080p": 6 }, cn: "HappyWan 特价（SG）" },
-    "hx-seedance-2-6-cl": { kind: "video", base: 0, cn: "Seedance 2.6 冲量版 视频（慧心渠道·720P·按次·30秒内）" },
-    // 火山视频超分四货号（严格按 api.lecapi.net 上游 ×1.5 精确核对，元/秒）
-    "lec-mf-ups-f30": { kind: "video", base: 0.0156, tier: { "1080p": 0.0156, "2k": 0.0312, "4k": 0.06225 }, cn: "视频超分·极速 30帧（MF 渠道·1080p/2K/4K·按秒）" },
-    "lec-mf-ups-f60": { kind: "video", base: 0.0312, tier: { "1080p": 0.0312, "2k": 0.06225, "4k": 0.1245 }, cn: "视频超分·极速 60帧（MF 渠道·1080p/2K/4K·按秒）" },
-    "lec-mf-ups-s30": { kind: "video", base: 0.0543, tier: { "1080p": 0.0543, "2k": 0.10845, "4k": 0.21675 }, cn: "视频超分·标准 30帧（MF 渠道·1080p/2K/4K·按秒）" },
-    "lec-mf-ups-s60": { kind: "video", base: 0.10845, tier: { "1080p": 0.10845, "2k": 0.21675, "4k": 0.43335 }, cn: "视频超分·标准 60帧（MF 渠道·1080p/2K/4K·按秒）" },
+    "lec-ty-seedance-2-5-1050-flxd": { kind: "video", base: 6, tier: { "480p": 6, "720p": 9 }, cn: "QN 2.5 FLXD 过人脸视频（按次）" },
+    "lec-aj-wan-3-0": { kind: "video", base: 0.27, tier: { "480p": 0.27, "720p": 0.48, "1080p": 0.915 }, cn: "万相 3.0 视频（按秒）" },
+    "lec-ty-nano-banana-3": { kind: "image", base: 0.15, tier: { "1K": 0.15, "2K": 0.15, "4K": 0.18, "8K": 0.45 }, cn: "Nano Banana 3 生图（1K~8K·按张）" },
+    "lec-mw-midjourney-8-2": { kind: "image", base: 0.3, tier: { "1k": 0.3 }, cn: "Midjourney 8.2 生图（按张）" },
+    "lec-kr-image-2-6-flare": { kind: "image", base: 0.03, tier: { "2k": 0.03, "4k": 0.03 }, cn: "Image 2.6 Flare 生图（2K/4K·按张）" },
+    "lec-vp-seedance-2-5-301010-49": { kind: "video", base: 5.25, tier: { "720p": 5.25 }, cn: "QN 2.5 视频（720p·按次）" },
+    "lec-mm-seedance-2-5-full": { kind: "video", base: 6.75, tier: { "720p": 6.75 }, cn: "QN 2.5 满血版视频（720p·按次）" },
+    "lec-jw-qn-2-5-full": { kind: "video", base: 6, tier: { "720p": 6, "1080p": 8.25 }, cn: "QN 2.5 满血版视频（720p/1080p·按次）" },
+    "lec-vg-qn-2-0-full-933": { kind: "video", base: 1.8, tier: { "720p": 1.8 }, cn: "QN 2.0 满血 933 视频（按次）" },
+    "lec-mw-vidu-q4": { kind: "video", base: 1.05, tier: { "720p": 1.05, "1080p": 1.5 }, cn: "Vidu Q4 标准版视频（720p/1080p·按次）" },
+    "lec-c1-qn-2-5-3010": { kind: "video", base: 2.7, tier: { "720p": 2.7 }, cn: "QN 2.5 3010 视频（按次）" },
+    "lec-jw-qn-2-5-flash": { kind: "video", base: 3.75, tier: { "720p": 3.75, "1080p": 5.25 }, cn: "QN 2.5 Flash 视频（按次）" },
+    "lec-jw-qn-2-0-fast": { kind: "video", base: 1.5, tier: { "720p": 1.5 }, cn: "QN 2.0 Fast 视频（720p·按次）" },
+    "lec-vw-qn-2-0-fast": { kind: "video", base: 1.35, tier: { "720p": 1.35 }, cn: "QN 2.0 Fast 视频（720p·15秒按次）" },
+    "lec-rs-qn-2-0-fast": { kind: "video", base: 1.5, tier: { "720p": 1.5 }, cn: "QN 2.0 Fast 视频（720p·支持人脸·按次）" },
+    "lec-mf-video-upscale": { kind: "video", base: 0.0078, tier: { "720p": 0.0078, "1080p": 0.0156, "2k": 0.0312, "4k": 0.06225, "6k": 0.43335, "8k": 0.8667 }, cn: "火山视频超分（全60档规格·按秒）" },
+    "aliyun-video-superres": { kind: "video", base: 0, cn: "阿里云视频超分（按秒·固定2倍）" },
+    "lec-am-minimax-h3-official": { kind: "video", base: 2.25, tier: { "768p": 2.25, "1440p": 2.25 }, cn: "MiniMax H3 官方版视频（按次）" },
+    "lec-ld-qn-2-5": { kind: "video", base: 5.25, tier: { "720p": 5.25 }, cn: "QN 2.5 Flash 视频（720p·按次）" },
+    "lec-ty-wan-3-0-w-1055": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 4.5, "1080p": 6 }, cn: "Wan 3.0 W 1055 视频（按次）" },
+    "lec-mf-magi-2": { kind: "video", base: 5.25, tier: { "1080p": 5.25 }, cn: "MAGI-2 视频（1080p·按次）" },
+    "lec-vg-seedance-2-0-fast-cc": { kind: "video", base: 1.95, cn: "Seedance 2.0 快速视频（标准版·按次）" },
+    "lec-am-seedance-2-0-fast-dola": { kind: "video", base: 1.95, cn: "Seedance 2.0 快速视频（轻量版·按次）" },
+    "lec-md-seedance-2-0-900-720p": { kind: "video", base: 1.35, tier: { "720p": 1.35 }, cn: "QN 2.0 900 视频（720p·按次）" },
+    "gv-gptimage26": { kind: "image", base: 0, cn: "G-2.6 生图（按次）" },
+    "lec-sg-happywan-sale": { kind: "video", base: 3.75, tier: { "480p": 3.75, "720p": 4.5, "1080p": 6 }, cn: "HappyWan 特价视频（480p/720p/1080p）" },
+    "hx-seedance-2-6-cl": { kind: "video", base: 0, cn: "Seedance 2.6 冲量版视频（720P·按次·30秒内）" },
+    "lec-mf-ups-f30": { kind: "video", base: 0.0156, tier: { "1080p": 0.0156, "2k": 0.0312, "4k": 0.06225 }, cn: "视频超分·极速 30帧（1080p/2K/4K·按秒）" },
+    "lec-mf-ups-f60": { kind: "video", base: 0.0312, tier: { "1080p": 0.0312, "2k": 0.06225, "4k": 0.1245 }, cn: "视频超分·极速 60帧（1080p/2K/4K·按秒）" },
+    "lec-mf-ups-s30": { kind: "video", base: 0.0543, tier: { "1080p": 0.0543, "2k": 0.10845, "4k": 0.21675 }, cn: "视频超分·标准 30帧（1080p/2K/4K·按秒）" },
+    "lec-mf-ups-s60": { kind: "video", base: 0.10845, tier: { "1080p": 0.10845, "2k": 0.21675, "4k": 0.43335 }, cn: "视频超分·标准 60帧（1080p/2K/4K·按秒）" },
   };
   function isOmni(s) {
     // ag- 前缀：GT 生图「专属渠道」货号（apigoto 站点共享 Key），处理链路与 omni- 完全一致，仅渠道不同。
@@ -475,16 +459,15 @@ routerAdd("GET", "/v1/models", function (e) {
       // 1a2 聚合文本直连（2026-11-24 接入）：cny:true 表示 in/out 直接是人民币元/千token，不做美元换算；
       // 站点共享密钥、会员免绑 Key。2026-11-25 扣费口径修正：原按虚构「官方标价翻倍」定为输入 ¥4/输出 ¥16
       // 每百万 Token（约为上游实付的 10 倍），现按「上游实付 ×1.5」= 输入 ¥0.57、输出 ¥2.26 每百万 Token。
-      { id: "dsx-v41-flash", cn: "DeepSeek V4.1 Flash（1a2 直连）", in: 0.00057, out: 0.00226, cny: true },
-      // lecapi 聊天直连（严格按 api.lecapi.net 上游实付 ×1.5，元/千token 口径）
-      { id: "gpt-6.1-sol", cn: "GPT 6.1 Sol（lecapi 直连）", in: 0.000528, out: 0.00264, cny: true },
-      { id: "gemini-4-neon", cn: "Gemini 4 Neon（lecapi 直连）", in: 0.0022275, out: 0.0111375, cny: true },
-      { id: "gemini-4-hydrogen", cn: "Gemini 4 Hydrogen（lecapi 直连）", in: 0.00111375, out: 0.00556875, cny: true },
-      { id: "gemini-4-carbon", cn: "Gemini 4 Carbon（lecapi 直连）", in: 0.00297, out: 0.01485, cny: true },
-      { id: "deepseek-v4.1-flash-kr", cn: "DeepSeek V4.1 Flash（KR）（lecapi 直连）", in: 0.00012375, out: 0.000495, cny: true },
-      { id: "gpt-6.3-astra-kr", cn: "GPT 6.3 Astra（KR）（lecapi 直连）", in: 0.000528, out: 0.00264, cny: true },
-      { id: "claude-opus-5-5", cn: "Claude Opus 5.5（lecapi 直连）", in: 0.0033, out: 0.0165, cny: true },
-      { id: "claude-fable-5", cn: "Claude Fable 5（lecapi 直连）", in: 0.018975, out: 0.094875, cny: true },
+      { id: "dsx-v41-flash", cn: "DeepSeek V4.1 Flash（标准版）", in: 0.00057, out: 0.00226, cny: true },
+      { id: "gpt-6.1-sol", cn: "GPT 6.1 Sol", in: 0.000528, out: 0.00264, cny: true },
+      { id: "gemini-4-neon", cn: "Gemini 4 Neon", in: 0.0022275, out: 0.0111375, cny: true },
+      { id: "gemini-4-hydrogen", cn: "Gemini 4 Hydrogen", in: 0.00111375, out: 0.00556875, cny: true },
+      { id: "gemini-4-carbon", cn: "Gemini 4 Carbon", in: 0.00297, out: 0.01485, cny: true },
+      { id: "deepseek-v4.1-flash-kr", cn: "DeepSeek V4.1 Flash", in: 0.00012375, out: 0.000495, cny: true },
+      { id: "gpt-6.3-astra-kr", cn: "GPT 6.3 Astra", in: 0.000528, out: 0.00264, cny: true },
+      { id: "claude-opus-5-5", cn: "Claude Opus 5.5", in: 0.0033, out: 0.0165, cny: true },
+      { id: "claude-fable-5", cn: "Claude Fable 5", in: 0.018975, out: 0.094875, cny: true },
     ];
     for (var li = 0; li < LLM_LIST.length; li++) {
       var lm = LLM_LIST[li];

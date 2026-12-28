@@ -103,7 +103,7 @@ export function DouyaAuthDialog({ open, onOpenChange, onSuccess }: {
         <DialogHeader>
           <DialogTitle className="font-bold text-lg">{mode === "login" ? "登录豆芽AI账号" : "注册豆芽AI账号"}</DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground">
-            使用豆芽平台独立账号登录，不再依赖 RunningHub 账号。
+            登录或注册您的豆芽AI账号，使用模型 API 与控制台服务。
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3 py-2">

@@ -1,4 +1,4 @@
-// 与后端 pb_hooks/api_v1.pb.js & pb_hooks/llm_v1.pb.js 严格同步的
+﻿// 与后端 pb_hooks/api_v1.pb.js & pb_hooks/llm_v1.pb.js 严格同步的
 // Lec API 1.5× 分规格价目表、能力介绍与 API 参数规范
 
 export type PriceSpecRow = {
@@ -121,7 +121,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "gpt-6.3-astra-kr": {
     id: "gpt-6.3-astra-kr",
-    summary: "GPT 6.3 Astra 多模态增强模型（KR 渠道），支持视觉理解与超长上下文。",
+    summary: "GPT 6.3 Astra 多模态增强模型，支持视觉理解与超长上下文。",
     endpoint: "/v1/chat/completions",
     method: "POST",
     billingType: "token",
@@ -232,7 +232,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   // ==================== 生图模型 (严格上游 1.5×) ====================
   "lec-ty-nano-banana-3": {
     id: "lec-ty-nano-banana-3",
-    summary: "Nano Banana 3（TY 渠道）同步出图模型，支持最高 8K 超清分辨率与最多 14 张参考图。",
+    summary: "Nano Banana 3同步出图模型，支持最高 8K 超清分辨率与最多 14 张参考图。",
     endpoint: "/v1/images/generations",
     method: "POST",
     billingType: "call",
@@ -257,7 +257,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-mw-midjourney-8-2": {
     id: "lec-mw-midjourney-8-2",
-    summary: "Midjourney 8.2（MW 直连）异步生图，支持风格参考 sref、角色参考 oref 与全套风格化参数。",
+    summary: "Midjourney 8.2异步生图，支持风格参考 sref、角色参考 oref 与全套风格化参数。",
     endpoint: "/v1/images/generations",
     method: "POST",
     billingType: "call",
@@ -273,7 +273,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-kr-image-2-6-flare": {
     id: "lec-kr-image-2-6-flare",
-    summary: "Image 2.6 Flare（KR 直连）超高性价比生图，支持 2K/4K 同价及透明背景抠图输出。",
+    summary: "Image 2.6 Flare超高性价比生图，支持 2K/4K 同价及透明背景抠图输出。",
     endpoint: "/v1/images/generations",
     method: "POST",
     billingType: "call",
@@ -297,7 +297,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   // ==================== 视频超分模型 (全 60 档矩阵，严格上游 1.5×) ====================
   "lec-mf-video-upscale": {
     id: "lec-mf-video-upscale",
-    summary: "火山视频超分全规格引擎（MF 渠道），支持 4 种算法档 × 6 种分辨率（720p~8K）× 3 种帧率（30/60/120fps）全 60 档精确按秒计费。",
+    summary: "火山视频超分全规格引擎，支持 4 种算法档 × 6 种分辨率（720p~8K）× 3 种帧率（30/60/120fps）全 60 档精确按秒计费。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "second",
@@ -412,7 +412,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   // ==================== 视频生成模型 (严格对齐 480p / 720p / 1080p × 1.5) ====================
   "lec-vidu-q4": {
     id: "lec-vidu-q4",
-    summary: "Vidu Q4 错峰特惠版（MW 渠道），支持 480p/720p/1080p 三档按条一口价，性价比极高。",
+    summary: "Vidu Q4 错峰特惠版，支持 480p/720p/1080p 三档按条一口价，性价比极高。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -437,7 +437,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-mw-vidu-q4": {
     id: "lec-mw-vidu-q4",
-    summary: "Vidu Q4 标准版（MW 渠道），720p/1080p 双档快速出片，支持最多 15 张参考图 + 3 段音频。",
+    summary: "Vidu Q4 标准版，720p/1080p 双档快速出片，支持最多 15 张参考图 + 3 段音频。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -475,7 +475,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-aj-wan-3-0": {
     id: "lec-aj-wan-3-0",
-    summary: "万相 3.0（AJ 渠道）按秒多模态视频模型，支持 480p/720p/1080p 与图/音/视频全参考。",
+    summary: "万相 3.0按秒多模态视频模型，支持 480p/720p/1080p 与图/音/视频全参考。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "second",
@@ -499,7 +499,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-ty-seedance-2-5-1050-flxd": {
     id: "lec-ty-seedance-2-5-1050-flxd",
-    summary: "QN 2.5 FLXD 原生过人脸视频（TY 渠道），支持 480p/720p 两档 5~30 秒按条一口价。",
+    summary: "QN 2.5 FLXD 原生过人脸视频，支持 480p/720p 两档 5~30 秒按条一口价。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -521,7 +521,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-vp-seedance-2-5-301010-49": {
     id: "lec-vp-seedance-2-5-301010-49",
-    summary: "QN 2.5 视频（HC 渠道），固定 720p 5~30 秒按条一口价，支持 30 图 + 10 音 + 10 视频超大参考容量。",
+    summary: "QN 2.5 视频，固定 720p 5~30 秒按条一口价，支持 30 图 + 10 音 + 10 视频超大参考容量。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -537,7 +537,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-mm-seedance-2-5-full": {
     id: "lec-mm-seedance-2-5-full",
-    summary: "QN 2.5 满血旗舰版（MM 渠道），固定 720p 5~30 秒按条一口价，多镜头叙事表现极佳。",
+    summary: "QN 2.5 满血旗舰版，固定 720p 5~30 秒按条一口价，多镜头叙事表现极佳。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -553,7 +553,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-jw-qn-2-5-full": {
     id: "lec-jw-qn-2-5-full",
-    summary: "QN 2.5 满血版（JW 渠道），支持 720p / 1080p 双档 5~30 秒按条一口价，参考视频不加价。",
+    summary: "QN 2.5 满血版，支持 720p / 1080p 双档 5~30 秒按条一口价，参考视频不加价。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -575,7 +575,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-ld-qn-2-5": {
     id: "lec-ld-qn-2-5",
-    summary: "QN 2.5 Flash（LD 渠道），固定 720p 4~30 秒按条一口价。",
+    summary: "QN 2.5 Flash，固定 720p 4~30 秒按条一口价。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -591,7 +591,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-jw-qn-2-0-fast": {
     id: "lec-jw-qn-2-0-fast",
-    summary: "QN 2.0 Fast（JW 渠道），720p 4~15 秒高速出片，按条一口价。",
+    summary: "QN 2.0 Fast，720p 4~15 秒高速出片，按条一口价。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -607,7 +607,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-vw-qn-2-0-fast": {
     id: "lec-vw-qn-2-0-fast",
-    summary: "QN 2.0 Fast（VW 渠道），720p 固定 15 秒超值一口价。",
+    summary: "QN 2.0 Fast，720p 固定 15 秒超值一口价。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -623,7 +623,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-rs-qn-2-0-fast": {
     id: "lec-rs-qn-2-0-fast",
-    summary: "QN 2.0 Fast（RS 渠道），720p 5/10/15 秒按条一口价，原生支持人脸参考。",
+    summary: "QN 2.0 Fast，720p 5/10/15 秒按条一口价，原生支持人脸参考。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -639,7 +639,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-md-seedance-2-0-900-720p": {
     id: "lec-md-seedance-2-0-900-720p",
-    summary: "QN 2.0 900（MD 渠道），720p 5/10/15 秒超低价一口价。",
+    summary: "QN 2.0 900，720p 5/10/15 秒超低价一口价。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -655,7 +655,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-sg-happywan-sale": {
     id: "lec-sg-happywan-sale",
-    summary: "HappyWan 特价多模态有声视频生成模型（SG），支持 480p / 720p（默认）/ 1080p、4–45 秒连续整数时长与 7 种画幅，提示词上限 45000 字符，支持最多 50 图 + 10 视频 + 10 音频（合计 ≤70），按分辨率按条固定计费，时长与参考素材不额外加价。",
+    summary: "HappyWan 特价多模态有声视频生成模型，支持 480p / 720p（默认）/ 1080p、4–45 秒连续整数时长与 7 种画幅，提示词上限 45000 字符，支持最多 50 图 + 10 视频 + 10 音频（合计 ≤70），按分辨率按条固定计费，时长与参考素材不额外加价。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
@@ -681,7 +681,7 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
   },
   "lec-mf-magi-2": {
     id: "lec-mf-magi-2",
-    summary: "MAGI-2（MVD 渠道），原生 1080p 电影宽银幕 21:9 视频生成，4~25 秒按条一口价。",
+    summary: "MAGI-2，原生 1080p 电影宽银幕 21:9 视频生成，4~25 秒按条一口价。",
     endpoint: "/v1/videos",
     method: "POST",
     billingType: "call",
