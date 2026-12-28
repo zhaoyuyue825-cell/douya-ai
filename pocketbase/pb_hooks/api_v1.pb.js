@@ -58,71 +58,35 @@ routerAdd("GET", "/v1/models", function (e) {
     // 视频专属渠道（NovaAPI 协议，站点共享密钥）九货号（2026-11-24 上架）：
     // 会员无需绑定上游密钥，账户有余额即可下单。base=最低档售价（内置一口价），
     // 多分辨率货号带 tier 内置售价表——列表展示起步价 + 档位区间。
-    // ===== 新视频专属渠道（lecapi，NovaAPI 同族协议，站点共享密钥 LEC_VIDEO_KEY，2026-11-24 接入）=====
-    "lec-vidu-q4": { kind: "video", base: 1.4, tier: { "480p": 1.4, "720p": 1.8, "1080p": 2.2 }, cn: "Vidu Q4 视频（按次）" },
-    // 2026-11-27 曾下架（上游 rs 渠道整体消失），同日重新上架：承接渠道为 MW 稳定版，见 OMNI_META 注释。
-    "lec-sd20-fast": { kind: "video", base: 2, tier: { "720p": 2 }, cn: "Seedance 2.0 快速视频（MW 渠道稳定版·按次）" },
-    // lecapi 渠道三款新增（2026-11-25）：base=最低档售价（按秒货号为每秒价），tier=内置分档售价表。
-    "lec-minimax-h3-768p": { kind: "video", base: 0.12, cn: "MiniMax H3 特惠视频（768p·按秒）" },
-    "lec-ty-seedance-2-5-1050-flxd": { kind: "video", base: 8, tier: { "480p": 8, "720p": 12 }, cn: "Seedance 2.5 FLXD 过人脸视频（按次）" },
-    "lec-aj-wan-3-0": { kind: "video", base: 0.36, tier: { "480p": 0.36, "720p": 0.64, "1080p": 1.22 }, cn: "万相 3.0 视频（AJ 渠道·按秒）" },
-    // Nano Banana 3 TY 渠道（2026年12月站长加接，上游 ID 即 lec-ty-nano-banana-3）：lecapi 同族平铺生图协议
-    //（POST /v1/images/generations），画幅 7 档缺省 1:1、清晰度 1K/2K/4K/8K 四档缺省 1K、参考图 ≤14 张
-    //（卡标只收公网直链，本站转存兜底兼容客户端上传）。模型卡成本 1K/2K 一毛、4K 一毛二、8K 三毛，
-    // 售价成本×2 挂「生图分档售价表」（0.2/0.2/0.24/0.6 每张）；base 0 + needFixed 保留兜底——
-    // 分档表命中即放行，若环境漏配表则拒单而非零扣费。
-    "lec-ty-nano-banana-3": { kind: "image", base: 0, cn: "Nano Banana 3 生图（TY 渠道·1K~8K·按张）" },
-    // Midjourney 8.2 MW 渠道（2026年12月站长接入，上游 ID 即 lec-mw-midjourney-8-2）：nb3 同款 lecapi 平铺生图协议，
-    // 固定 1K PNG 单图直出、画幅 5 档缺省 1:1、垫图 ≤5 张；风格/主体参考与风格化全套结构化参数透传（见 OMNI_META mwx）。
-    // 模型卡上游实付 0.2 元/次，内置售价 0.3 = 实付×1.5（sellByRes 同表锁定，后台「模型定价」固定价可覆盖）。
+    // ===== 新视频专属渠道（lecapi，严格按 api.lecapi.net 上游价 ×1.5 精确核对）=====
+    "lec-vidu-q4": { kind: "video", base: 0.9, tier: { "480p": 0.9, "720p": 1.05, "1080p": 1.2 }, cn: "Vidu Q4 错峰视频（MW 渠道·按次）" },
+    "lec-sd20-fast": { kind: "video", base: 1.5, tier: { "720p": 1.5 }, cn: "Seedance 2.0 快速视频（MW 渠道·按次）" },
+    "lec-minimax-h3-768p": { kind: "video", base: 0.09, cn: "MiniMax H3 特惠视频（768p·按秒）" },
+    "lec-ty-seedance-2-5-1050-flxd": { kind: "video", base: 6, tier: { "480p": 6, "720p": 9 }, cn: "QN 2.5 FLXD 过人脸视频（TY 渠道·按次）" },
+    "lec-aj-wan-3-0": { kind: "video", base: 0.27, tier: { "480p": 0.27, "720p": 0.48, "1080p": 0.915 }, cn: "万相 3.0 视频（AJ 渠道·按秒）" },
+    "lec-ty-nano-banana-3": { kind: "image", base: 0.15, tier: { "1K": 0.15, "2K": 0.15, "4K": 0.18, "8K": 0.45 }, cn: "Nano Banana 3 生图（TY 渠道·1K~8K·按张）" },
     "lec-mw-midjourney-8-2": { kind: "image", base: 0.3, tier: { "1k": 0.3 }, cn: "Midjourney 8.2 生图（MW 直连渠道·按张）" },
-    // Image 2.6 Flare KR 渠道（2026年12月站长接入，上游 ID 即 lec-kr-image-2-6-flare）：nb3 同款 lecapi 平铺生图协议，
-    // 单次单图、画幅 7 档缺省 1:1、清晰度 2K/4K 两档缺省 2K、垫图 ≤16 张（卡标只收公网 https 直链，本站转存兜底兼容客户端上传）。
-    // 模型卡上游实付两档均 0.02 元/次，内置售价 0.03 = 实付×1.5（sellByRes 同表锁定，后台「模型定价」固定价可覆盖）。
     "lec-kr-image-2-6-flare": { kind: "image", base: 0.03, tier: { "2k": 0.03, "4k": 0.03 }, cn: "Image 2.6 Flare 生图（KR 直连渠道·按张）" },
-    // 2026年12月初上游渠道 VP→HC（成本 5.5→2.8 元/次），售价随成本下调 8.25→5.5，见 OMNI_META 注释。
-    "lec-vp-seedance-2-5-301010-49": { kind: "video", base: 5.5, cn: "Seedance 2.5 301010 视频（HC 渠道·按次）" },
-    // 2026年12月初按站长模型卡新增（MM 渠道满血版）。上游 3.5 元/次，内置售价 7.0 = 约 2 倍成本，见 OMNI_META 注释。
-    "lec-mm-seedance-2-5-full": { kind: "video", base: 7, tier: { "720p": 7 }, cn: "Seedance 2.5 满血版视频（MM 渠道·按次）" },
-    // QN 2.5 满血（JW 渠道）：上游提示可能存在降智，售价按满血档 ×2 成本口径定价。
-    "lec-jw-qn-2-5-full": { kind: "video", base: 6, tier: { "720p": 6 }, cn: "QN 2.5 满血版视频（JW 渠道·按次）" },
-    // QN 2.0 满血 903（VG 渠道）：720p、4–15 秒，最多 9 图 + 3 音频参考（不支持视频参考），售价按满血档 ×2 成本口径定价。
-    "lec-vg-qn-2-0-full-933": { kind: "video", base: 2.4, tier: { "720p": 2.4 }, cn: "QN 2.0 满血 903 视频（VG 渠道·按次）" },
-    // Vidu Q4 标准（MW 渠道）：720p/1080p、4–10 秒，最多 15 图 + 3 音频参考（不支持视频参考），售价按 ×2 成本口径定价。
-    "lec-mw-vidu-q4": { kind: "video", base: 1.4, tier: { "720p": 1.4, "1080p": 2.0 }, cn: "Vidu Q4 标准版视频（MW 渠道·按次）" },
-    // QN 2.5 3010（渠道1）：固定 720p、固定 15 秒，最多 30 图 + 10 音频参考（不支持视频参考），售价按 ×2 成本口径定价。
-    "lec-c1-qn-2-5-3010": { kind: "video", base: 3.6, tier: { "720p": 3.6 }, cn: "QN 2.5 3010 视频（渠道1·按次）" },
-    // QN 2.5 Flash（JW 渠道）：720p/1080p 双档、5–30 秒，最多 10 图 + 5 视频 + 5 音频参考（支持视频参考），售价按 ×2 成本口径定价。
-    "lec-jw-qn-2-5-flash": { kind: "video", base: 6, tier: { "720p": 6, "1080p": 7 }, cn: "QN 2.5 Flash 视频（JW 渠道·按次）" },
-    // QN 2.0 Fast（JW 渠道）：固定 720p、4–15 秒，最多 9 图参考（不支持视频/音频参考），售价按 ×2 成本口径定价。
-    "lec-jw-qn-2-0-fast": { kind: "video", base: 2, tier: { "720p": 2 }, cn: "QN 2.0 Fast 视频（JW 渠道·按次）" },
-    // QN 2.0 Fast（VW 渠道）：固定 720p、固定 15 秒，必带 1–9 图参考（不支持视频/音频参考），售价按 ×2 成本口径定价。
-    "lec-vw-qn-2-0-fast": { kind: "video", base: 1.8, tier: { "720p": 1.8 }, cn: "QN 2.0 Fast 视频（VW 渠道·按次）" },
-    // QN 2.0 Fast（RS 渠道）：固定 720p、时长 5/10/15 秒三档，最多 9 图参考（支持人脸参考，不支持视频/音频参考），售价按 ×2 成本口径定价。
-    "lec-rs-qn-2-0-fast": { kind: "video", base: 2, tier: { "720p": 2 }, cn: "QN 2.0 Fast 视频（RS 渠道·按次·支持人脸）" },
-    // 火山视频超分（MF 渠道）：按成片秒计费，内置每秒分档售价表（极速档 30fps 口径 ×2 成本；6k/8k 为外推档），算法档/帧率差价由结算按上游实付补扣。
-    "lec-mf-video-upscale": { kind: "video", base: 0.0104, tier: { "720p": 0.0104, "1080p": 0.0208, "2k": 0.0416, "4k": 0.083, "6k": 0.166, "8k": 0.332 }, cn: "火山视频超分（MF 渠道·按秒）" },
-    // 阿里云视频超分（全能渠道）：固定 2 倍放大（最高 4K）、按秒计费；上游未公开单价（base 0 占位），
-    // 售价以站长「模型定价」每秒售价为准（未定价拒调用），结算按上游实付 1:1 多退少补。
+    "lec-vp-seedance-2-5-301010-49": { kind: "video", base: 5.25, tier: { "720p": 5.25 }, cn: "QN 2.5 视频（HC 渠道·720p·按次）" },
+    "lec-mm-seedance-2-5-full": { kind: "video", base: 6.75, tier: { "720p": 6.75 }, cn: "QN 2.5 满血版视频（MM 渠道·720p·按次）" },
+    "lec-jw-qn-2-5-full": { kind: "video", base: 6, tier: { "720p": 6, "1080p": 8.25 }, cn: "QN 2.5 满血版视频（JW 渠道·720p/1080p·按次）" },
+    "lec-vg-qn-2-0-full-933": { kind: "video", base: 1.8, tier: { "720p": 1.8 }, cn: "QN 2.0 满血 933 视频（VG 渠道·按次）" },
+    "lec-mw-vidu-q4": { kind: "video", base: 1.05, tier: { "720p": 1.05, "1080p": 1.5 }, cn: "Vidu Q4 标准版视频（MW 渠道·720p/1080p·按次）" },
+    "lec-c1-qn-2-5-3010": { kind: "video", base: 2.7, tier: { "720p": 2.7 }, cn: "QN 2.5 3010 视频（渠道1·按次）" },
+    "lec-jw-qn-2-5-flash": { kind: "video", base: 3.75, tier: { "720p": 3.75, "1080p": 5.25 }, cn: "QN 2.5 Flash 视频（JW 渠道·按次）" },
+    "lec-jw-qn-2-0-fast": { kind: "video", base: 1.5, tier: { "720p": 1.5 }, cn: "QN 2.0 Fast 视频（JW 渠道·720p·按次）" },
+    "lec-vw-qn-2-0-fast": { kind: "video", base: 1.35, tier: { "720p": 1.35 }, cn: "QN 2.0 Fast 视频（VW 渠道·720p·15秒按次）" },
+    "lec-rs-qn-2-0-fast": { kind: "video", base: 1.5, tier: { "720p": 1.5 }, cn: "QN 2.0 Fast 视频（RS 渠道·720p·按次·支持人脸）" },
+    "lec-mf-video-upscale": { kind: "video", base: 0.0078, tier: { "720p": 0.0078, "1080p": 0.0156, "2k": 0.0312, "4k": 0.06225, "6k": 0.43335, "8k": 0.8667 }, cn: "火山视频超分（MF 渠道·全60档规格·按秒）" },
     "aliyun-video-superres": { kind: "video", base: 0, cn: "阿里云视频超分（全能渠道·按秒·固定2倍）" },
-    // MiniMax H3 官方（AM 渠道）：768p/1440p 双档同价、5–15 秒，最多 9 图 + 3 视频 + 3 音频参考，售价按 ×2 成本口径定价。
-    "lec-am-minimax-h3-official": { kind: "video", base: 3, tier: { "768p": 3, "1440p": 3 }, cn: "MiniMax H3 官方版视频（AM 渠道·按次）" },
-    // QN 2.5 Flash（LD 渠道）：固定 720p、4–30 秒，最多 10 图 + 5 视频 + 5 音频参考（支持视频参考），售价按 ×2 成本口径定价。
-    "lec-ld-qn-2-5": { kind: "video", base: 7, tier: { "720p": 7 }, cn: "QN 2.5 Flash 视频（LD 渠道·按次）" },
-    // Wan 3.0 W 1055（TY 渠道）：480p/720p/1080p 三档、5–30 秒，最多 10 图 + 5 视频 + 5 音频参考（支持视频参考），售价按 ×2 成本口径定价。
-    "lec-ty-wan-3-0-w-1055": { kind: "video", base: 6, tier: { "480p": 6, "720p": 6, "1080p": 8 }, cn: "Wan 3.0 W 1055 视频（TY 渠道·按次）" },
-    // HappyWan（MVD 渠道）：720p/1080p 双档同价、2–45 秒，最多 50 图 + 10 视频 + 10 音频参考（合计 ≤70），支持纯文本，售价按 ×2 成本口径定价。
-    "lec-mvd-happywan": { kind: "video", base: 5, tier: { "720p": 5, "1080p": 5 }, cn: "HappyWan 视频（MVD 渠道·按次）" },
-    // ===== 2026-11-26 lecapi 渠道两款新增（MF/VG，均按次计费）=====
-    // 2026-11-27 上游模型卡更新：收敛为 1080p 单档 6 元/次（真实 model ID 改 lec-am-magi-2，见 OMNI_META 注释）。
-    // 2026-11-27 晚复核：AM 号又从上游客列表消失，上游在换渠道（jw/mg 候选）。映射暂保持 am（失败自动退款不扣费），待上游稳定+新模型卡再切。
-    "lec-mf-magi-2": { kind: "video", base: 6, tier: { "1080p": 6 }, cn: "MAGI-2 视频（AM 渠道·按次）" },
-    "lec-vg-seedance-2-0-fast-cc": { kind: "video", base: 2.6, cn: "Seedance 2.0 快速视频（VG 渠道·按次）" },
-    // ===== 2026-11-26 lecapi 渠道再增两款 Seedance 2.0（AM/MD，均按次计费）=====
-    "lec-am-seedance-2-0-fast-dola": { kind: "video", base: 2.6, cn: "Seedance 2.0 快速视频（AM 渠道·按次）" },
-    // 2026-11-27 上游 2.0 版下架，映射已切 2.5 版（见 OMNI_META），展示名同步。
-        // 2026-11-27 上游当日两度换号（2.0→2.5→回 2.0），现对 2.0 版在册号，见 OMNI_META 注释。展示名不再带版本号，免随上游反复改名。
-    "lec-md-seedance-2-0-900-720p": { kind: "video", base: 2.4, cn: "Seedance 900 视频（MD 渠道·按次）" },
+    "lec-am-minimax-h3-official": { kind: "video", base: 2.25, tier: { "768p": 2.25, "1440p": 2.25 }, cn: "MiniMax H3 官方版视频（AM 渠道·按次）" },
+    "lec-ld-qn-2-5": { kind: "video", base: 5.25, tier: { "720p": 5.25 }, cn: "QN 2.5 Flash 视频（LD 渠道·720p·按次）" },
+    "lec-ty-wan-3-0-w-1055": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 4.5, "1080p": 6 }, cn: "Wan 3.0 W 1055 视频（TY 渠道·按次）" },
+    "lec-mvd-happywan": { kind: "video", base: 5.25, tier: { "480p": 5.25, "720p": 6, "1080p": 8.4 }, cn: "HappyWan Prime 视频（MVD 渠道·480p/720p/1080p·按次）" },
+    "lec-mf-magi-2": { kind: "video", base: 5.25, tier: { "1080p": 5.25 }, cn: "MAGI-2 视频（MVD 渠道·1080p·按次）" },
+    "lec-vg-seedance-2-0-fast-cc": { kind: "video", base: 1.95, cn: "Seedance 2.0 快速视频（VG 渠道·按次）" },
+    "lec-am-seedance-2-0-fast-dola": { kind: "video", base: 1.95, cn: "Seedance 2.0 快速视频（AM 渠道·按次）" },
+    "lec-md-seedance-2-0-900-720p": { kind: "video", base: 1.35, tier: { "720p": 1.35 }, cn: "QN 2.0 900 视频（MD 渠道·720p·按次）" },
     // ===== genvi（AI工作台）第三视频站点首款（2026年12月接入，站点共享密钥 GENVI_VIDEO_KEY）=====
     // 站长指定：接 47-Happywan-超720-300积分 一款，售价沿用站内 HappyWan 现价 5 元/次（一口价内置表，管理员可覆盖）。
     "gv-happywan-720": { kind: "video", base: 5, tier: { "720p": 5 }, cn: "HappyWan 超720 视频（Genvi 渠道·按次）" },
@@ -145,41 +109,19 @@ routerAdd("GET", "/v1/models", function (e) {
     // 站长在「模型定价」设好每条一口价后才放行）。
     "fc-happywan-480": { kind: "video", base: 0, cn: "HappyWan 视频（A创作渠道·480p·按次·45秒内）" },
     "fc-happywan-720": { kind: "video", base: 0, cn: "HappyWan 视频（A创作渠道·720p·按次·45秒内）" },
-    // lecapi AP 渠道 HappyWan（2026年12月接入）：成本 2.5/4/7.7，售价成本×2；上游近期实测偏慢（约1.5小时），见 OMNI_META。
-    "lec-ap-happywan": { kind: "video", base: 5, tier: { "480p": 5, "720p": 8, "1080p": 15.4 }, cn: "HappyWan 视频（AP 渠道·按次）" },
-    "lec-59-happywan-m2": { kind: "video", base: 6, tier: { "480p": 6, "720p": 7 }, cn: "HappyWan M2 视频（59 渠道·按次）" },
-    "lec-mw-happywan": { kind: "video", base: 4.4, tier: { "480p": 4.4, "720p": 4.4 }, cn: "HappyWan 视频（MW 渠道·按次）" },
-    // HappyWan HH 特惠（AM 渠道，2026年12月站长接入）：上游 ID 即 lec-am-happywan-hh，480p/720p 两档平时同价 3 元/次，
-    // 4–45 秒、≤50 图/≤10 视频/≤10 音频（素材合计 ≤70）；含参考视频时上游实付翻倍（480p 6 元 / 720p 9 元）。
-    // 卡上 first_frame/last_frame 首尾帧模式本站同渠道协议暂不透传（与 lec-mvd-happywan 同口径），仅接参考模式。
-    // 售价未定（base 0 占位 + needFixed 守卫，站长在「模型定价」设好一口价后才放行）。
-    "lec-am-happywan-hh": { kind: "video", base: 0, cn: "HappyWan HH 特惠视频（AM 渠道·480p/720p·45秒内·按次）" },
-    // HappyWan（MF 渠道，2026年12月站长接入）：上游 ID 即 lec-mf-happywan，成本按档 3/5/8.5 元/次（480p/720p/1080p），
-    // 4–45 秒、≤50 图/≤10 视频/≤10 音频（素材合计 ≤70、单段与累计视频/音频 ≤45 秒由上游兜底）；
-    // 携带参考视频时上游另按 ceil(参考视频总秒数)×每秒加价加收（480p +0.1 / 720p +0.144 / 1080p +0.3 元/秒）。
-    // 卡上 first_frame/last_frame 首尾帧模式本站同渠道协议暂不透传（与 lec-mvd-happywan 同口径），仅接参考模式。
-    // 售价内置分档表（成本×2 口径 6/10/17，站长可在「模型定价」一口价覆盖），目录 tier 仅做展示。
-    "lec-mf-happywan": { kind: "video", base: 6, tier: { "480p": 6, "720p": 10, "1080p": 17 }, cn: "HappyWan 视频（MF 渠道·480p/720p/1080p·45秒内·按次）" },
-    // HappyWan 4.5 Prime（VP 渠道，2026年12月站长接入）：上游 ID 即 lec-vp-happywan-4-5-prime，
-    // 模型卡公开价目表按次分档成本 480p ¥3 / 720p ¥4 / 1080p ¥5（时长 4–45 秒不改价）。
-    // 内置分档售价 = 成本×2（6/8/10 元/次），站长可在「模型定价」一口价覆盖。
-    "lec-vp-happywan-4-5-prime": { kind: "video", base: 6, tier: { "480p": 6, "720p": 8, "1080p": 10 }, cn: "HappyWan 4.5 Prime 视频（VP 渠道·480p/720p/1080p·45秒内·按次）" },
-    // HappyWan 4.5 Prime（HAYA 渠道，2026年12月22日站长接入）：上游 ID 即 lec-haya-happywan-4-5-prime，
-    // 模型卡公开价目表按次分档成本 480p ¥3 / 720p ¥3.5 / 1080p ¥4（时长 2–45 秒不改价）。
-    // 内置分档售价 = 成本×2（6/7/8 元/次），站长可在「模型定价」一口价覆盖。
-    "lec-haya-happywan-4-5-prime": { kind: "video", base: 6, tier: { "480p": 6, "720p": 7, "1080p": 8 }, cn: "HappyWan 4.5 Prime 视频（HAYA 渠道·480p/720p/1080p·45秒内·按次）" },
-    // Seedance 2.6 冲量版（慧心渠道，2026年12月20日站长接入）：上游模型号 105，按条计费，
-    // 平台定价接口实测 720P 19 积分/条（含参考视频时上游实付翻倍）；积分兑元比例平台未公布，
-    // 售价未定（base 0 占位 + needFixed 守卫，站长在「模型定价」设好每条一口价后才放行）。
+    "lec-ap-happywan": { kind: "video", base: 3.75, tier: { "480p": 3.75, "720p": 6, "1080p": 11.55 }, cn: "HappyWan 视频（AP 渠道·按次）" },
+    "lec-59-happywan-m2": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 5.25 }, cn: "HappyWan M2 视频（59 渠道·按次）" },
+    "lec-mw-happywan": { kind: "video", base: 3.3, tier: { "480p": 3.3, "720p": 3.3 }, cn: "HappyWan 视频（MW 渠道·480p/720p·按次）" },
+    "lec-am-happywan-hh": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 8.25, "480p_vid": 9, "720p_vid": 13.5 }, cn: "HappyWan HH 特惠视频（AM 渠道·480p/720p·按次）" },
+    "lec-mf-happywan": { kind: "video", base: 5.7, tier: { "480p": 5.7, "720p": 6.75, "1080p": 9.75 }, cn: "HappyWan AZ 视频（MF 渠道·480p/720p/1080p·按次）" },
+    "lec-vp-happywan-4-5-prime": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 6, "1080p": 7.5 }, cn: "HappyWan 4.5 Prime 视频（VP 渠道·按次）" },
+    "lec-haya-happywan-4-5-prime": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 5.25, "1080p": 6 }, cn: "HappyWan 4.5 Prime 视频（HAYA 渠道·480p/720p/1080p·按次）" },
     "hx-seedance-2-6-cl": { kind: "video", base: 0, cn: "Seedance 2.6 冲量版 视频（慧心渠道·720P·按次·30秒内）" },
-    // 火山视频超分（MF 渠道，2026年12月站长接入）：上游同一引擎 lec-mf-video-upscale，按「算法档×帧率」拆 4 个站内货号，
-    // 每货号只开 1080p/2K/4K 三档、120fps/专业/大模型档不开放（2026年12月站长拍板收窄）。上游成本（元/秒，站长控制台价目表核实）：
-    // 极速 30fps 0.0104/0.0208/0.0415、极速 60fps 0.0208/0.0415/0.083、标准 30fps 0.0362/0.0723/0.1445、标准 60fps 0.0723/0.1445/0.2889；
-    // 售价内置成本×2（OMNI_META.sellByRes 逐秒计价，成片时长按源视频时长，站内预扣按客户端传时长口径）。tier 仅做展示。
-    "lec-mf-ups-f30": { kind: "video", base: 0.0208, tier: { "1080p": 0.0208, "2k": 0.0416, "4k": 0.083 }, cn: "视频超分·极速 30帧（MF 渠道·1080p/2K/4K·按秒）" },
-    "lec-mf-ups-f60": { kind: "video", base: 0.0416, tier: { "1080p": 0.0416, "2k": 0.083, "4k": 0.166 }, cn: "视频超分·极速 60帧（MF 渠道·1080p/2K/4K·按秒）" },
-    "lec-mf-ups-s30": { kind: "video", base: 0.0724, tier: { "1080p": 0.0724, "2k": 0.1446, "4k": 0.289 }, cn: "视频超分·标准 30帧（MF 渠道·1080p/2K/4K·按秒）" },
-    "lec-mf-ups-s60": { kind: "video", base: 0.1446, tier: { "1080p": 0.1446, "2k": 0.289, "4k": 0.578 }, cn: "视频超分·标准 60帧（MF 渠道·1080p/2K/4K·按秒）" },
+    // 火山视频超分四货号（严格按 api.lecapi.net 上游 ×1.5 精确核对，元/秒）
+    "lec-mf-ups-f30": { kind: "video", base: 0.0156, tier: { "1080p": 0.0156, "2k": 0.0312, "4k": 0.06225 }, cn: "视频超分·极速 30帧（MF 渠道·1080p/2K/4K·按秒）" },
+    "lec-mf-ups-f60": { kind: "video", base: 0.0312, tier: { "1080p": 0.0312, "2k": 0.06225, "4k": 0.1245 }, cn: "视频超分·极速 60帧（MF 渠道·1080p/2K/4K·按秒）" },
+    "lec-mf-ups-s30": { kind: "video", base: 0.0543, tier: { "1080p": 0.0543, "2k": 0.10845, "4k": 0.21675 }, cn: "视频超分·标准 30帧（MF 渠道·1080p/2K/4K·按秒）" },
+    "lec-mf-ups-s60": { kind: "video", base: 0.10845, tier: { "1080p": 0.10845, "2k": 0.21675, "4k": 0.43335 }, cn: "视频超分·标准 60帧（MF 渠道·1080p/2K/4K·按秒）" },
   };
   function isOmni(s) {
     // ag- 前缀：GT 生图「专属渠道」货号（apigoto 站点共享 Key），处理链路与 omni- 完全一致，仅渠道不同。
@@ -575,25 +517,15 @@ routerAdd("GET", "/v1/models", function (e) {
       // 站点共享密钥、会员免绑 Key。2026-11-25 扣费口径修正：原按虚构「官方标价翻倍」定为输入 ¥4/输出 ¥16
       // 每百万 Token（约为上游实付的 10 倍），现按「上游实付 ×1.5」= 输入 ¥0.57、输出 ¥2.26 每百万 Token。
       { id: "dsx-v41-flash", cn: "DeepSeek V4.1 Flash（1a2 直连）", in: 0.00057, out: 0.00226, cny: true },
-      // lecapi 聊天直连（2026-12-11 接入两款）：上游动态计费、渠道报价未回传，目录先按 0 展示占位；
-      // 站长在后台「模型定价」设好输入/输出单价后，目录展示价与调用扣费同步生效（未设价前调用被拦截）。
-      // 2026-12-23 定价定稿：售价 = 上游实付 ×1.5（元/千token 口径），与 MODELS 烧录价一致。
-      { id: "gemini-4-argon", cn: "Gemini 4 Argon（lecapi 直连）", in: 0.00183, out: 0.00999, cny: true },
+      // lecapi 聊天直连（严格按 api.lecapi.net 上游实付 ×1.5，元/千token 口径）
       { id: "gpt-6.1-sol", cn: "GPT 6.1 Sol（lecapi 直连）", in: 0.000528, out: 0.00264, cny: true },
-      // lecapi 聊天直连 Gemini 4 Neon（2026-12-22 站长接入）：模型卡已给明上游实付
-      // 输入 ¥1.485 / 输出 ¥7.425 每百万 Token，按平台惯例「实付 ×1.5」直接烧录售价
-      // = 输入 ¥2.2275 / 输出 ¥11.1375 每百万 Token（in/out 为人民币元/千token），上架即可调用，无需再设价。
       { id: "gemini-4-neon", cn: "Gemini 4 Neon（lecapi 直连）", in: 0.0022275, out: 0.0111375, cny: true },
-      // lecapi 聊天直连 DeepSeek V4.1 Flash（KR）（2026-12-22 站长接入）：模型卡已给明上游实付
-      // 输入 ¥0.0825 / 输出 ¥0.33 每百万 Token，按平台惯例「实付 ×1.5」直接烧录售价
-      // = 输入 ¥0.12375 / 输出 ¥0.495 每百万 Token（in/out 为人民币元/千token），上架即可调用，无需再设价。
+      { id: "gemini-4-hydrogen", cn: "Gemini 4 Hydrogen（lecapi 直连）", in: 0.00111375, out: 0.00556875, cny: true },
+      { id: "gemini-4-carbon", cn: "Gemini 4 Carbon（lecapi 直连）", in: 0.00297, out: 0.01485, cny: true },
       { id: "deepseek-v4.1-flash-kr", cn: "DeepSeek V4.1 Flash（KR）（lecapi 直连）", in: 0.00012375, out: 0.000495, cny: true },
-      // lecapi 聊天直连三款（2026-12-22 站长接入），售价均按「上游实付 ×1.5」烧录（in/out 为元/千token）：
-      // Astra 上游为上下文分档计费（>272K 档实付翻倍），本站按标准档定价——长上下文对话毛利会摊薄，
-      // Opus 5.5 实付 ¥2.2/¥11、Fable 5 实付 ¥12.65/¥63.25 每百万 Token。长档差价可在定价页上调覆盖。
       { id: "gpt-6.3-astra-kr", cn: "GPT 6.3 Astra（KR）（lecapi 直连）", in: 0.000528, out: 0.00264, cny: true },
-      { id: "claude-opus-5-5", cn: "Claude Opus 5.5（lecapi 直连）", in: 0.00033, out: 0.00165, cny: true },
-      { id: "claude-fable-5", cn: "Claude Fable 5（lecapi 直连）", in: 0.0018975, out: 0.0094875, cny: true },
+      { id: "claude-opus-5-5", cn: "Claude Opus 5.5（lecapi 直连）", in: 0.0033, out: 0.0165, cny: true },
+      { id: "claude-fable-5", cn: "Claude Fable 5（lecapi 直连）", in: 0.018975, out: 0.094875, cny: true },
     ];
     for (var li = 0; li < LLM_LIST.length; li++) {
       var lm = LLM_LIST[li];
@@ -803,38 +735,34 @@ var makeGen = function () {
       "omni-gm3-pro": { kind: "image", base: 0 },
       "omni-nb21": { kind: "image", base: 0 },
       "omni-mj-img": { kind: "image", base: 0 },
-      "lec-ty-nano-banana-3": { kind: "image", base: 0 },
+      "lec-ty-nano-banana-3": { kind: "image", base: 0.15 },
       "lec-mw-midjourney-8-2": { kind: "image", base: 0.3 },
       "lec-kr-image-2-6-flare": { kind: "image", base: 0.03 },
-      // MU Video 全能视频（旧 ID muse-video）：base 0 占位，售价走站长定价（needFixed 守卫）
-      // MiniMax H3 全能视频：base 0 占位，售价走站长定价（needFixed 守卫）
-      // 视频专属渠道（NovaAPI 协议，站点共享密钥）九货号：base=最低档售价（内置一口价），
-      // 多分辨率货号由 OMNI_META.sellByRes 按档位查价，目录 tier 仅做展示。
-      "lec-vidu-q4": { kind: "video", base: 1.4 },
-      "lec-minimax-h3-768p": { kind: "video", base: 0.12 },
-      "lec-ty-seedance-2-5-1050-flxd": { kind: "video", base: 8 },
-      "lec-aj-wan-3-0": { kind: "video", base: 0.36 },
-      "lec-vp-seedance-2-5-301010-49": { kind: "video", base: 5.5 },
-      "lec-mm-seedance-2-5-full": { kind: "video", base: 7 },
+      "lec-vidu-q4": { kind: "video", base: 0.9 },
+      "lec-minimax-h3-768p": { kind: "video", base: 0.09 },
+      "lec-ty-seedance-2-5-1050-flxd": { kind: "video", base: 6 },
+      "lec-aj-wan-3-0": { kind: "video", base: 0.27 },
+      "lec-vp-seedance-2-5-301010-49": { kind: "video", base: 5.25 },
+      "lec-mm-seedance-2-5-full": { kind: "video", base: 6.75 },
       "lec-jw-qn-2-5-full": { kind: "video", base: 6 },
-      "lec-vg-qn-2-0-full-933": { kind: "video", base: 2.4 },
-      "lec-mw-vidu-q4": { kind: "video", base: 1.4 },
-      "lec-c1-qn-2-5-3010": { kind: "video", base: 3.6 },
-      "lec-jw-qn-2-5-flash": { kind: "video", base: 6 },
-      "lec-jw-qn-2-0-fast": { kind: "video", base: 2 },
-      "lec-vw-qn-2-0-fast": { kind: "video", base: 1.8 },
-      "lec-rs-qn-2-0-fast": { kind: "video", base: 2 },
-      "lec-mf-video-upscale": { kind: "video", base: 0.0104 },
+      "lec-vg-qn-2-0-full-933": { kind: "video", base: 1.8 },
+      "lec-mw-vidu-q4": { kind: "video", base: 1.05 },
+      "lec-c1-qn-2-5-3010": { kind: "video", base: 2.7 },
+      "lec-jw-qn-2-5-flash": { kind: "video", base: 3.75 },
+      "lec-jw-qn-2-0-fast": { kind: "video", base: 1.5 },
+      "lec-vw-qn-2-0-fast": { kind: "video", base: 1.35 },
+      "lec-rs-qn-2-0-fast": { kind: "video", base: 1.5 },
+      "lec-mf-video-upscale": { kind: "video", base: 0.0078 },
       "aliyun-video-superres": { kind: "video", base: 0 },
-      "lec-am-minimax-h3-official": { kind: "video", base: 3 },
-      "lec-ld-qn-2-5": { kind: "video", base: 7 },
-      "lec-ty-wan-3-0-w-1055": { kind: "video", base: 6 },
-      "lec-mvd-happywan": { kind: "video", base: 5 },
-      "lec-mf-magi-2": { kind: "video", base: 6 },
-      "lec-vg-seedance-2-0-fast-cc": { kind: "video", base: 2.6 },
-      "lec-am-seedance-2-0-fast-dola": { kind: "video", base: 2.6 },
-      "lec-md-seedance-2-0-900-720p": { kind: "video", base: 2.4 },
-      "lec-sd20-fast": { kind: "video", base: 2 },
+      "lec-am-minimax-h3-official": { kind: "video", base: 2.25 },
+      "lec-ld-qn-2-5": { kind: "video", base: 5.25 },
+      "lec-ty-wan-3-0-w-1055": { kind: "video", base: 4.5 },
+      "lec-mvd-happywan": { kind: "video", base: 5.25 },
+      "lec-mf-magi-2": { kind: "video", base: 5.25 },
+      "lec-vg-seedance-2-0-fast-cc": { kind: "video", base: 1.95 },
+      "lec-am-seedance-2-0-fast-dola": { kind: "video", base: 1.95 },
+      "lec-md-seedance-2-0-900-720p": { kind: "video", base: 1.35 },
+      "lec-sd20-fast": { kind: "video", base: 1.5 },
       // genvi（第三视频站点）：与列表目录同步登记，缺此条下单会误报「未知模型」（2026年12月补漏）。
       "gv-happywan-720": { kind: "video", base: 5 },
       "gv-happywan-480": { kind: "video", base: 5 },
@@ -846,19 +774,19 @@ var makeGen = function () {
       "hy-happywan-n720": { kind: "video", base: 0 },
       "fc-happywan-480": { kind: "video", base: 0 },
       "fc-happywan-720": { kind: "video", base: 0 },
-      "lec-ap-happywan": { kind: "video", base: 5 },
-      "lec-59-happywan-m2": { kind: "video", base: 6 },
-      "lec-mw-happywan": { kind: "video", base: 4.4 },
-      "lec-am-happywan-hh": { kind: "video", base: 0 },
-      "lec-mf-happywan": { kind: "video", base: 6 },
-      "lec-vp-happywan-4-5-prime": { kind: "video", base: 6 },
-      "lec-haya-happywan-4-5-prime": { kind: "video", base: 6 },
+      "lec-ap-happywan": { kind: "video", base: 3.75 },
+      "lec-59-happywan-m2": { kind: "video", base: 4.5 },
+      "lec-mw-happywan": { kind: "video", base: 3.3 },
+      "lec-am-happywan-hh": { kind: "video", base: 4.5 },
+      "lec-mf-happywan": { kind: "video", base: 5.7 },
+      "lec-vp-happywan-4-5-prime": { kind: "video", base: 4.5 },
+      "lec-haya-happywan-4-5-prime": { kind: "video", base: 4.5 },
       // 慧心（第六视频站点）：与列表目录同步登记，缺此条下单会误报「未知模型」。
       "hx-seedance-2-6-cl": { kind: "video", base: 0 },
-      "lec-mf-ups-f30": { kind: "video", base: 0.0208 },
-      "lec-mf-ups-f60": { kind: "video", base: 0.0416 },
-      "lec-mf-ups-s30": { kind: "video", base: 0.0724 },
-      "lec-mf-ups-s60": { kind: "video", base: 0.1446 },
+      "lec-mf-ups-f30": { kind: "video", base: 0.0156 },
+      "lec-mf-ups-f60": { kind: "video", base: 0.0312 },
+      "lec-mf-ups-s30": { kind: "video", base: 0.0543 },
+      "lec-mf-ups-s60": { kind: "video", base: 0.10845 },
     };
       // Omni 上游（yf.token6688.com）模型表：
       //   up=上游模型ID  out=image|video  unit=call|second  rate=上游价(元/次 或 元/秒)
@@ -927,102 +855,31 @@ var makeGen = function () {
         // lecapi 新视频渠道（lec-）：提交体字段是 images/audios/duration 整数（非 NovaAPI 的
         // reference_image_urls/seconds），故 meta 带 lec:true 让提交分支走平铺口径；
         // 两款的素材接口只有图+音频（vidu 必须 ≥1 图），无 generation_mode，modes 仅开 reference。
-        "lec-vidu-q4": { up: "lec-mw-vidu-q4-nopeak", nova: true, lec: true, out: "video", unit: "call", rate: 0.9, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], modes: ["reference"], maxImg: 10, minImg: 1, maxAud: 3, noRefV: true, sellByRes: { "480p": 1.4, "720p": 1.8, "1080p": 2.2 } },
-        // 2026-11-27 重新上架：上游 rs 渠道消失后短暂下架，模型卡给出承接渠道 MW 稳定版 lec-mw-seedance-2-0-fast-stable
-        //（¥1.00/次，4~15 秒步长 1，新增支持 ≤3 段音频，画幅新增 21:9，参考总数上限 15）。货号名与 ¥2 售价不变，客户端零改动。
-        "lec-sd20-fast": { up: "lec-mw-seedance-2-0-fast-stable", nova: true, lec: true, out: "video", unit: "call", rate: 1.0, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, maxRefTotal: 15, sellByRes: { "720p": 2.0 } },
-        // ===== 2026-11-25 lecapi 渠道三款新增（货号=上游公开模型ID，逐字一致，照模型卡抄即可）=====
-        // MiniMax H3 特惠版（按秒）：768p 单一档，模型卡参数表无 resolution 字段（noRes 不下发，
-        // 防严格校验拒单）；1~15 秒、缺省 5 秒；默认画幅 9:16（ratioDef 显式下发）；≤9 图 + ≤3 音频、
-        // 不支持参考视频。内置售价 = 上游 0.06 元/秒 × 2 = 0.12 元/秒（站长「模型定价」可覆盖）。
-        "lec-minimax-h3-768p": { up: "lec-minimax-h3-768p", nova: true, lec: true, noRes: true, out: "video", unit: "second", rate: 0.06, ratio: ["16:9","9:16"], ratioDef: "9:16", res: ["768p"], resDef: "768p", dures: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], dDef: 5, modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, sellByRes: { "768p": 0.12 } },
-        // Seedance 2.5 1050 FLXD（TY 渠道，官转过人脸、疑似 Flash）：按次按分辨率档位计费（480p/720p，
-        // 与成片秒数无关）；5~30 秒；必须 1~10 图（minImg 提交前拦，缺图 400 不扣费）+ ≤5 音频、不支持视频。
-        // 未显式传时长按按次一口价口径下发最大档 30 秒（同 vidu 惯例）。内置售价 = 上游 4/6 元/条 × 2 = 8/12 元。
-        "lec-ty-seedance-2-5-1050-flxd": { up: "lec-ty-seedance-2-5-1050-flxd", nova: true, lec: true, out: "video", unit: "call", rate: 4, ratio: ["16:9","9:16"], ratioDef: "16:9", res: ["480p","720p"], resDef: "480p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 10, minImg: 1, maxAud: 5, noRefV: true, sellByRes: { "480p": 8, "720p": 12 } },
-        // 万相 3.0（AJ 渠道，按秒）：480p/720p/1080p 三档、2~30 秒、画幅六档含 adaptive（缺省）；
-        // ≤10 图 + ≤5 视频 + ≤5 音频——本渠道唯一支持参考视频的货号（无 noRefV，经 lcb.videos 透传、
-        // maxVid 超限前置拦截不扣费）。注意上游口径：携带参考视频时「各段参考视频向上取整秒数」也并入
-        // 计费秒数，本站预扣/结算只按成片时长（带视频参考的订单上游实付会高于站内扣费）。
-        // 内置售价 = 上游 0.18/0.32/0.61 元/秒 × 2 = 0.36/0.64/1.22 元/秒。
-        "lec-aj-wan-3-0": { up: "lec-aj-wan-3-0", nova: true, lec: true, out: "video", unit: "second", rate: 0.32, ratio: ["adaptive","16:9","4:3","1:1","3:4","9:16"], ratioDef: "adaptive", res: ["480p","720p","1080p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], dDef: 5, modes: ["reference"], maxImg: 10, maxAud: 5, maxVid: 5, sellByRes: { "480p": 0.36, "720p": 0.64, "1080p": 1.22 } },
-        // Seedance 2.5 301010：按次计费，固定 720p。2026年12月初按站长模型卡切到 HC 渠道（up=lec-hc-seedance-2-5-720p，
-        // 上游 2.8 元/次，较旧 VP 号 5.5 元/次成本大降）；货号名不变，客户端零改动。旧 VP 号上游仍在册，纯属主动换便宜渠道。
-        // 新卡规格：4~30 秒、画幅扩为 16:9/9:16/1:1/4:3/3:4/21:9、≤30 图 / ≤10 视频 / ≤10 音频；生成参数无 resolution 字段（noRes 不下发）。
-        // 售价随成本下调：8.25 → 5.5 元/条（约 2 倍成本，与站内其他按次货号习惯一致；单条毛利 2.75→2.7 基本持平，降价抢量）。
-        "lec-vp-seedance-2-5-301010-49": { up: "lec-hc-seedance-2-5-720p", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 2.8, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 30, maxAud: 10, maxVid: 10, sellByRes: { "720p": 5.5 } },
-        // Seedance 2.5 满血版（MM 渠道）：2026年12月初按站长模型卡新增，货号=上游公开模型 ID 逐字一致。
-        // 上游 3.5 元/次按次计费（卡上时长行写「公开售价 5 元/次」与 price_per_request 3.5 冲突，以结构化字段 price_per_request 为准）。
-        // 规格：固定 720p、5~30 秒、画幅 auto/16:9/9:16/1:1/4:3/3:4/21:9（auto 为卡上多出的档位，网关白名单透传上游自行处理）、
-        // ≤30 图 / ≤10 视频 / ≤10 音频（素材总数上限 50 = 三槽之和，非约束，不设 maxRefTotal）。生成参数无 resolution 字段（noRes 不下发）。
-        // 内置售价 7.0 元/条 = 约 2 倍成本（与站内按次货号习惯一致）；比 301010（成本 2.8 / 售 5.5）高一档，定位旗舰。
-        "lec-mm-seedance-2-5-full": { up: "lec-mm-seedance-2-5-full", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 3.5, ratio: ["auto","16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 30, maxAud: 10, maxVid: 10, sellByRes: { "720p": 7 } },
-        "lec-jw-qn-2-5-full": { up: "lec-jw-qn-2-5-full", nova: true, lec: true, out: "video", unit: "call", rate: 4, ratio: ["auto","16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 30, maxAud: 10, maxVid: 10, maxRefTotal: 50, maxPrompt: 20000, sellByRes: { "720p": 6 } },
-        "lec-vg-qn-2-0-full-933": { up: "lec-vg-qn-2-0-full-933", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.2, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, refNeedImg: true, maxPrompt: 20000, sellByRes: { "720p": 2.4 } },
-        // Vidu Q4 标准（MW 渠道）：照 2026年12月模型卡接入。720p/1080p 两档（成本 0.7 / 1.0 元/次，内置售价 ×2 = 1.4 / 2.0）、
-        // 4~10 秒默认 5、画幅 1:1/16:9/9:16/4:3/3:4/21:9（卡默认 1:1，站内默认沿用 16:9 惯例）、
-        // ≤15 图 + ≤3 音频（不支持视频参考，合计上限 18 = maxRefTotal）、prompt ≤5000。
-        "lec-mw-vidu-q4": { up: "lec-mw-vidu-q4", nova: true, lec: true, out: "video", unit: "call", rate: 0.7, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p","1080p"], resDef: "720p", dures: [4,5,6,7,8,9,10], modes: ["reference"], maxImg: 15, maxAud: 3, noRefV: true, maxRefTotal: 18, maxPrompt: 5000, sellByRes: { "720p": 1.4, "1080p": 2.0 } },
-        // QN 2.5 3010（渠道1）：固定 720p（noRes 单档不下发分辨率）、固定 15 秒；画幅 16:9/9:16；最多 30 图 + 10 音频，不支持视频参考（noRefV 站内丢弃）；
-        // min_reference_images: 0（携音频不强制带图，不设 refNeedImg）；卡无合计上限，不设 maxRefTotal；提示词 ≤5000 字。成本 1.8 元/次，售价 ×2 口径 3.6 元/次。
-        "lec-c1-qn-2-5-3010": { up: "lec-c1-qn-2-5-3010", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.8, ratio: ["16:9","9:16"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [15], modes: ["reference"], maxImg: 30, maxAud: 10, noRefV: true, maxPrompt: 5000, sellByRes: { "720p": 3.6 } },
-        // QN 2.5 Flash（JW 渠道）：720p/1080p 双档（下发 resolution）、5–30 秒步长 1；画幅含 auto（上游支持，透传）；最多 10 图 + 5 视频 + 5 音频，支持视频参考；
-        // 图+视频+音频合计 ≤20（maxRefTotal 提交前拦截）；提示词 ≤20000 字。上游成本 720p 2.5 / 1080p 3.5 元/次（rate 按默认档 2.5 记账），
-        // 售价 ×2 口径：720p 维持 6 元/次、1080p 7 元/次。音视频各自总时长 ≤30s 由上游校验。
-        "lec-jw-qn-2-5-flash": { up: "lec-jw-qn-2-5-flash", nova: true, lec: true, out: "video", unit: "call", rate: 2.5, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9","auto"], ratioDef: "16:9", res: ["720p","1080p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 10, maxVid: 5, maxAud: 5, maxRefTotal: 20, maxPrompt: 20000, sellByRes: { "720p": 6, "1080p": 7 } },
-        // QN 2.0 Fast（JW 渠道）：固定 720p（noRes 单档不下发分辨率）、4–15 秒步长 1（上游默认 5）；画幅含 auto（上游支持，透传）；
-        // 最多 9 图参考，不支持视频参考（noRefV 站内丢弃）与音频参考（noAud 提交前 400 拦截不扣费）；提示词 ≤20000 字。
-        // 上游成本 1 元/次（rate: 1），售价 ×2 口径 720p 2 元/次。
-        "lec-jw-qn-2-0-fast": { up: "lec-jw-qn-2-0-fast", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9","auto"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, noRefV: true, noAud: true, maxPrompt: 20000, sellByRes: { "720p": 2 } },
-        // QN 2.0 Fast（VW 渠道）：固定 720p（noRes 单档不下发分辨率）、固定 15 秒（dures 单值）；画幅默认 auto（上游默认）；
-        // 必带 1–9 图参考（minImg 缺图 400 拦截）、不支持视频参考（noRefV 站内丢弃）与音频参考（noAud 提交前 400 拦截不扣费）；提示词 ≤5000 字。
-        // 上游成本 0.9 元/次（rate: 0.9），售价 ×2 口径 720p 1.8 元/次。单张参考图 ≤15MB 由上游校验。
-        "lec-vw-qn-2-0-fast": { up: "lec-vw-qn-2-0-fast", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 0.9, ratio: ["auto","16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "auto", res: ["720p"], resDef: "720p", dures: [15], modes: ["reference"], minImg: 1, maxImg: 9, noRefV: true, noAud: true, maxPrompt: 5000, sellByRes: { "720p": 1.8 } },
-        // QN 2.0 Fast（RS 渠道）：固定 720p（noRes 单档不下发分辨率）、时长仅 5/10/15 秒三档（上游默认 10）；画幅五档（无 21:9/auto，上游默认 16:9）；
-        // 最多 9 图参考、支持人脸参考（上游 face_policy=supported，无需过脸处理），不支持视频参考（noRefV 站内丢弃）与音频参考（noAud 提交前 400 拦截不扣费）；
-        // 上游未公开提示词字数上限，不设站内限制。上游成本 1 元/次（rate: 1），售价 ×2 口径 720p 2 元/次。
-        "lec-rs-qn-2-0-fast": { up: "lec-rs-qn-2-0-fast", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1, ratio: ["16:9","9:16","1:1","4:3","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,10,15], modes: ["reference"], maxImg: 9, noRefV: true, noAud: true, sellByRes: { "720p": 2 } },
-        // 火山视频超分（MF 渠道）：输入恰好 1 段源视频（minVid/maxVid 1，vidOnly 带图 400 拦截），无提示词/时长/画幅字段（durNoSend：客户端传 duration 仅作站内按秒预扣口径、不下发上游；prompt 空不下发）；
-        // 出片参数透传上游：resolution 六档（上游默认 720p）+ tier 算法档四档（上游默认 fast；6k/8k 仅 standard/professional 由上游卡组合）+ fps 30/60/120（上游默认 30），档/帧率传错站内白名单 400 拦截不扣费；
-        // 源视频 ≤3600 秒、≤128MiB 由上游校验。上游成本：极速档 30fps 720p 0.0052 元/秒（rate 口径）、1080p 0.0104、2k 0.0208、4k 0.0415（6k/8k 上游未公开，按倍率外推）；
-        // 售价按 ×2 成本口径出每秒分档表（极速/30fps 档）；其他算法档、帧率的差价结算按上游实付补扣（扣多不退、扣少补扣），零垫付。
-        "lec-mf-video-upscale": { up: "lec-mf-video-upscale", nova: true, lec: true, out: "video", unit: "second", rate: 0.0052, upsell: true, durNoSend: true, vidOnly: true, minVid: 1, maxVid: 1, noAud: true, tierOpts: ["fast","standard","professional","generative"], tierDef: "fast", fpsOpts: [30,60,120], fpsDef: 30, res: ["720p","1080p","2k","4k","6k","8k"], resDef: "720p", modes: ["reference"], sellByRes: { "720p": 0.0104, "1080p": 0.0208, "2k": 0.0416, "4k": 0.083, "6k": 0.166, "8k": 0.332 } },
-        // MiniMax H3 官方（AM 渠道）：768p/1440p 双档（下发 resolution）、5–15 秒步长 1；最多 9 图 + 3 视频 + 3 音频，支持视频参考；
-        // 图+视频+音频合计 ≤15（maxRefTotal 提交前拦截）；提示词 ≤5000 字。成本两档同价 1.5 元/次，售价 ×2 口径 3 元/次。
-        // 卡上 first_frame/last_frame 首尾帧模式本渠道协议暂不透传，仅接 reference 模式。
-        "lec-am-minimax-h3-official": { up: "lec-am-minimax-h3-official", nova: true, lec: true, out: "video", unit: "call", rate: 1.5, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["768p","1440p"], resDef: "768p", dures: [5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxVid: 3, maxAud: 3, maxRefTotal: 15, maxPrompt: 5000, sellByRes: { "768p": 3, "1440p": 3 } },
-        // QN 2.5 Flash（LD 渠道）：固定 720p（noRes 单档不下发分辨率）、4–30 秒步长 1；最多 10 图 + 5 视频 + 5 音频，支持视频参考；
-        // 图+视频+音频合计 ≤20（maxRefTotal 提交前拦截）；提示词 ≤15000 字。成本 3.5 元/次，售价 ×2 口径 7 元/次。
-        "lec-ld-qn-2-5": { up: "lec-ld-qn-2-5", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 3.5, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 10, maxVid: 5, maxAud: 5, maxRefTotal: 20, maxPrompt: 15000, sellByRes: { "720p": 7 } },
-        // Wan 3.0 W 1055（TY 渠道）：480p/720p/1080p 三档（下发 resolution）、5–30 秒步长 1；最多 10 图 + 5 视频 + 5 音频，支持视频参考；
-        // 图+视频+音频合计 ≤20（maxRefTotal 提交前拦截）；提示词 ≤10000 字。成本 480p/720p 3 元、1080p 4 元，售价 ×2 口径 6/6/8 元。
-        "lec-ty-wan-3-0-w-1055": { up: "lec-ty-wan-3-0-w-1055", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 10, maxVid: 5, maxAud: 5, maxRefTotal: 20, maxPrompt: 10000, sellByRes: { "480p": 6, "720p": 6, "1080p": 8 } },
-        // HappyWan（MVD 渠道）：按次计费、720p/1080p 双档同价（上游单档成本 2.5 元/次），售价 ×2 口径 5 元/次；
-        // 时长 2–45 秒步长 1（时长与参考素材不加价）；画幅七档含 auto（默认 16:9）；
-        // 最多 50 图 + 10 段视频（合计 ≤45 秒）+ 10 段音频（每段 2–45 秒），图+视频+音频合计 ≤70（maxRefTotal 提交前拦截不扣费）；
-        // 支持纯文本提示词（min_reference_images 0，不强制参考图）；提示词 ≤20000 字。
-        "lec-mvd-happywan": { up: "lec-mvd-happywan", nova: true, lec: true, out: "video", unit: "call", rate: 2.5, ratio: ["auto","16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p","1080p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 20000, sellByRes: { "720p": 5, "1080p": 5 } },
-        // ===== 2026-11-26 lecapi 渠道两款新增（照模型卡抄，货号=上游公开模型ID，逐字一致）=====
-        // MAGI-2（Sand.ai）：按次计费且时长不改价。货号名沿用 lec-mf-magi-2（焕影等客户端已在用，不对外改名）；
-        // 2026-11-27 上游模型卡更新：真实 model ID 改为 lec-am-magi-2（MF 渠道下架，up 未同步时上游报
-        // "model is unpublished"），分辨率收敛为 1080p 单一档（resolution_prices 仅 1080p=3.5），
-        // 时长 4~25 秒，画幅默认 21:9，素材上限 ≤10 图 + ≤5 视频 + ≤5 音频、合计 ≤50。
-        // 携带视频或音频必须搭配至少 1 张参考图的组合约束沿旧卡保留（refNeedImg/maxRefTotal 提交前拦截不扣费）。
-        // 内置售价 = 1080p 单档 6 元/次（沿用旧 1080p 档价，上游成本 3.5 元/次，毛利仍在；站长「模型定价」可覆盖）。
-        "lec-mf-magi-2": { up: "lec-am-magi-2", nova: true, lec: true, out: "video", unit: "call", rate: 3.5, ratio: ["21:9","16:9","4:3","1:1","3:4","9:16"], ratioDef: "21:9", res: ["1080p"], resDef: "1080p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25], modes: ["reference"], maxImg: 10, maxAud: 5, maxVid: 5, refNeedImg: true, maxRefTotal: 50, sellByRes: { "1080p": 6 } },
-        // Seedance 2.0 Fast（VG 渠道）：按次计费、固定 720p（模型卡参数表无 resolution 字段，
-        // noRes 不下发）；画幅六档含 21:9；≤9 图 + ≤3 音频、不支持参考视频。
-        // 时长：模型卡标 4~15 秒，上游实测拒 4 秒（「视频时长低于模型规格限制」，2026-11-26），
-        // 按实际口径收敛为 5~15 秒。内置售价 = 上游 1.3 元/次 × 2 = 2.6 元/次。
-        "lec-vg-seedance-2-0-fast-cc": { up: "lec-vg-seedance-2-0-fast-cc", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.3, ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, sellByRes: { "720p": 2.6 } },
-        // AM 快速版 / MD 900：本次接入未附模型卡，规格沿用 Seedance 2.0 同族基线
-        // （720p 固定、5~15 秒、≤9 图 + ≤3 音频、不支持参考视频、画幅六档含 21:9），
-        // 上游细节有出入时以实测/卡片修正。按次计费，内置售价 = 上游成本 × 2（1.3→2.6、1.2→2.4）。
-        "lec-am-seedance-2-0-fast-dola": { up: "lec-am-seedance-2-0-fast-dola", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.3, ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, sellByRes: { "720p": 2.6 } },
-        // 2026-11-27 晚：上游 MD 渠道回滚——2.5 版撤册，2.0 版编号 lec-md-seedance-2-0-900-720p 重新在册，up 随之切回
-        //（货号名与 ¥2.4 售价不变，客户端零改动）。规格沿用旧卡（720p、5~15 秒、≤9 图+≤3 音频）；
-        // 上游实付以账单为准，若高于 1.2 元/条请站长在「模型定价」覆盖。
-        "lec-md-seedance-2-0-900-720p": { up: "lec-md-seedance-2-0-900-720p", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.2, ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, sellByRes: { "720p": 2.4 } },
+        "lec-vidu-q4": { up: "lec-mw-vidu-q4-nopeak", nova: true, lec: true, out: "video", unit: "call", rate: 0.7, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], modes: ["reference"], maxImg: 10, minImg: 1, maxAud: 3, noRefV: true, sellByRes: { "480p": 0.9, "720p": 1.05, "1080p": 1.2 } },
+        "lec-sd20-fast": { up: "lec-mw-seedance-2-0-fast-stable", nova: true, lec: true, out: "video", unit: "call", rate: 1.0, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, maxRefTotal: 15, sellByRes: { "720p": 1.5 } },
+        "lec-minimax-h3-768p": { up: "lec-minimax-h3-768p", nova: true, lec: true, noRes: true, out: "video", unit: "second", rate: 0.06, ratio: ["16:9","9:16"], ratioDef: "9:16", res: ["768p"], resDef: "768p", dures: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], dDef: 5, modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, sellByRes: { "768p": 0.09 } },
+        "lec-ty-seedance-2-5-1050-flxd": { up: "lec-ty-qn-2-5-1050-flxd", nova: true, lec: true, out: "video", unit: "call", rate: 4, ratio: ["16:9","9:16"], ratioDef: "16:9", res: ["480p","720p"], resDef: "480p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 10, minImg: 1, maxAud: 5, noRefV: true, sellByRes: { "480p": 6, "720p": 9 } },
+        "lec-aj-wan-3-0": { up: "lec-aj-wan-3-0", nova: true, lec: true, out: "video", unit: "second", rate: 0.32, ratio: ["adaptive","16:9","4:3","1:1","3:4","9:16"], ratioDef: "adaptive", res: ["480p","720p","1080p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], dDef: 5, modes: ["reference"], maxImg: 10, maxAud: 5, maxVid: 5, sellByRes: { "480p": 0.27, "720p": 0.48, "1080p": 0.915 } },
+        "lec-vp-seedance-2-5-301010-49": { up: "lec-hc-qn-2-5-request", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 3.5, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9","adaptive"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 30, maxAud: 10, maxVid: 10, maxRefTotal: 50, sellByRes: { "720p": 5.25 } },
+        "lec-mm-seedance-2-5-full": { up: "lec-mm-qn-2-5-full", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 4.5, ratio: ["auto","16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 30, maxAud: 10, maxVid: 10, maxRefTotal: 50, sellByRes: { "720p": 6.75 } },
+        "lec-jw-qn-2-5-full": { up: "lec-jw-qn-2-5-full", nova: true, lec: true, out: "video", unit: "call", rate: 4, ratio: ["auto","16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p","1080p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 30, maxAud: 10, maxVid: 10, maxRefTotal: 50, maxPrompt: 20000, sellByRes: { "720p": 6, "1080p": 8.25 } },
+        "lec-vg-qn-2-0-full-933": { up: "lec-vg-qn-2-0-full-933", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.2, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, refNeedImg: true, maxPrompt: 20000, sellByRes: { "720p": 1.8 } },
+        "lec-mw-vidu-q4": { up: "lec-mw-vidu-q4", nova: true, lec: true, out: "video", unit: "call", rate: 0.7, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["720p","1080p"], resDef: "720p", dures: [4,5,6,7,8,9,10], modes: ["reference"], maxImg: 15, maxAud: 3, noRefV: true, maxRefTotal: 18, maxPrompt: 5000, sellByRes: { "720p": 1.05, "1080p": 1.5 } },
+        "lec-c1-qn-2-5-3010": { up: "lec-c1-qn-2-5-3010", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.8, ratio: ["16:9","9:16"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [15], modes: ["reference"], maxImg: 30, maxAud: 10, noRefV: true, maxPrompt: 5000, sellByRes: { "720p": 2.7 } },
+        "lec-jw-qn-2-5-flash": { up: "lec-jw-qn-2-5-flash", nova: true, lec: true, out: "video", unit: "call", rate: 2.5, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9","auto"], ratioDef: "16:9", res: ["720p","1080p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 10, maxVid: 5, maxAud: 5, maxRefTotal: 20, maxPrompt: 20000, sellByRes: { "720p": 3.75, "1080p": 5.25 } },
+        "lec-jw-qn-2-0-fast": { up: "lec-jw-qn-2-0-fast", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9","auto"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, noRefV: true, noAud: true, maxPrompt: 20000, sellByRes: { "720p": 1.5 } },
+        "lec-vw-qn-2-0-fast": { up: "lec-vw-qn-2-0-fast", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 0.9, ratio: ["auto","16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "auto", res: ["720p"], resDef: "720p", dures: [15], modes: ["reference"], minImg: 1, maxImg: 9, noRefV: true, noAud: true, maxPrompt: 5000, sellByRes: { "720p": 1.35 } },
+        "lec-rs-qn-2-0-fast": { up: "lec-rs-qn-2-0-fast", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1, ratio: ["16:9","9:16","1:1","4:3","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,10,15], modes: ["reference"], maxImg: 9, noRefV: true, noAud: true, sellByRes: { "720p": 1.5 } },
+        // 火山视频超分（MF 渠道）：全 60 档 tier × resolution × fps 严格按 api.lecapi.net 上游 ×1.5（元/秒）
+        "lec-mf-video-upscale": { up: "lec-mf-video-upscale", nova: true, lec: true, out: "video", unit: "second", rate: 0.0052, upsell: true, durNoSend: true, vidOnly: true, minVid: 1, maxVid: 1, noAud: true, tierOpts: ["fast","standard","professional","generative"], tierDef: "fast", fpsOpts: [30,60,120], fpsDef: 30, res: ["720p","1080p","2k","4k","6k","8k"], resDef: "720p", modes: ["reference"], sellByRes: { "720p": 0.0078, "1080p": 0.0156, "2k": 0.0312, "4k": 0.06225, "6k": 0.43335, "8k": 0.8667 }, sellByUpscale: { "fast:720p:30": 0.0078, "fast:720p:60": 0.0156, "fast:720p:120": 0.0312, "fast:1080p:30": 0.0156, "fast:1080p:60": 0.0312, "fast:1080p:120": 0.06225, "fast:2k:30": 0.0312, "fast:2k:60": 0.06225, "fast:2k:120": 0.1245, "fast:4k:30": 0.06225, "fast:4k:60": 0.1245, "fast:4k:120": 0.249, "standard:720p:30": 0.02715, "standard:720p:60": 0.0543, "standard:720p:120": 0.10845, "standard:1080p:30": 0.0543, "standard:1080p:60": 0.10845, "standard:1080p:120": 0.21675, "standard:2k:30": 0.10845, "standard:2k:60": 0.21675, "standard:2k:120": 0.43335, "standard:4k:30": 0.21675, "standard:4k:60": 0.43335, "standard:4k:120": 0.8667, "standard:6k:30": 0.43335, "standard:6k:60": 0.8667, "standard:6k:120": 1.7334, "standard:8k:30": 0.8667, "standard:8k:60": 1.7334, "standard:8k:120": 3.4668, "professional:720p:30": 0.2397, "professional:720p:60": 0.47925, "professional:720p:120": 0.95835, "professional:1080p:30": 0.47925, "professional:1080p:60": 0.95835, "professional:1080p:120": 1.9167, "professional:2k:30": 0.95835, "professional:2k:60": 1.9167, "professional:2k:120": 3.8334, "professional:4k:30": 1.9167, "professional:4k:60": 3.8334, "professional:4k:120": 7.6668, "professional:6k:30": 3.8334, "professional:6k:60": 7.6668, "professional:6k:120": 15.33345, "professional:8k:30": 7.6668, "professional:8k:60": 15.33345, "professional:8k:120": 30.66675, "generative:720p:30": 0.0834, "generative:720p:60": 0.1668, "generative:720p:120": 0.33345, "generative:1080p:30": 0.1668, "generative:1080p:60": 0.33345, "generative:1080p:120": 0.66675, "generative:2k:30": 0.33345, "generative:2k:60": 0.66675, "generative:2k:120": 1.33335, "generative:4k:30": 0.66675, "generative:4k:60": 1.33335, "generative:4k:120": 2.6667 } },
+        "lec-am-minimax-h3-official": { up: "lec-am-minimax-h3-official", nova: true, lec: true, out: "video", unit: "call", rate: 1.5, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["768p","1440p"], resDef: "768p", dures: [5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxVid: 3, maxAud: 3, maxRefTotal: 15, maxPrompt: 5000, sellByRes: { "768p": 2.25, "1440p": 2.25 } },
+        "lec-ld-qn-2-5": { up: "lec-ld-qn-2-5", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 3.5, ratio: ["16:9","9:16","1:1","4:3","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 10, maxAud: 5, noRefV: true, maxPrompt: 15000, sellByRes: { "720p": 5.25 } },
+        "lec-ty-wan-3-0-w-1055": { up: "lec-ty-wan-3-0-w-1055", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 10, maxVid: 5, maxAud: 5, maxRefTotal: 20, maxPrompt: 10000, sellByRes: { "480p": 4.5, "720p": 4.5, "1080p": 6 } },
+        "lec-mvd-happywan": { up: "lec-mvd-happywan-prime", nova: true, lec: true, out: "video", unit: "call", rate: 4.0, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 20000, sellByRes: { "480p": 5.25, "720p": 6, "1080p": 8.4 } },
+        "lec-mf-magi-2": { up: "lec-mvd-magi-2", nova: true, lec: true, out: "video", unit: "call", rate: 3.5, ratio: ["21:9","16:9","4:3","1:1","3:4","9:16"], ratioDef: "21:9", res: ["1080p"], resDef: "1080p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25], modes: ["reference"], maxImg: 10, maxAud: 5, maxVid: 5, refNeedImg: true, maxRefTotal: 50, sellByRes: { "1080p": 5.25 } },
+        "lec-vg-seedance-2-0-fast-cc": { up: "lec-vg-seedance-2-0-fast-cc", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.3, ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, sellByRes: { "720p": 1.95 } },
+        "lec-am-seedance-2-0-fast-dola": { up: "lec-am-seedance-2-0-fast-dola", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.3, ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, sellByRes: { "720p": 1.95 } },
+        "lec-md-seedance-2-0-900-720p": { up: "lec-md-qn-2-0-900-720p", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 0.9, ratio: ["16:9","9:16","1:1","4:3","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,10,15], modes: ["reference"], maxImg: 9, noRefV: true, noAud: true, sellByRes: { "720p": 1.35 } },
         // ===== genvi（AI工作台）第三视频站点（2026年12月接入，站点共享密钥 GENVI_VIDEO_KEY）=====
         // gv:true 走该站自有异步协议：提交 POST {base}/videos/submit（体 {model,prompt,params:{duration,sd:{resolution,ratio,images,audios}}}）
         // 返回 {id,status:running}；查询 GET {base}/videos/tasks/{id}，状态 done=成功、url=成片直链。
@@ -1065,49 +922,13 @@ var makeGen = function () {
         // 售价未定（base 0 + needFixed 守卫，站长在「模型定价」设好一口价后才放行）。
         "fc-happywan-480": { up: "model-391156574416556714", fc: true, nova: true, out: "video", unit: "call", rate: 3.5, fcVar: "480P", ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], maxImg: 50, maxAud: 10, noRefV: true, needFixed: true },
         "fc-happywan-720": { up: "model-391156574416556714", fc: true, nova: true, out: "video", unit: "call", rate: 5, fcVar: "720P", ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], maxImg: 50, maxAud: 10, noRefV: true, needFixed: true },
-        // lecapi AP 渠道 HappyWan（2026年12月站长接入）：成本 2.5/4/7.7 三档，售价成本×2；
-        // 上游参考视频加收（0.09/0.14/0.22 元/秒）无法在按次一口价里转嫁（与 MVD 款同口径，由毛利吸收）；
-        // 上游近期实测平均耗时约 1.5 小时、成功率五成——结算走 nova 超时兜底（24 小时内不退款），提示用户耐心等成片。
-        "lec-ap-happywan": { up: "lec-ap-happywan", nova: true, lec: true, out: "video", unit: "call", rate: 2.5, ratio: ["auto","16:9","9:16","4:3","3:4","1:1","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, sellByRes: { "480p": 5, "720p": 8, "1080p": 15.4 } },
-        // 59 渠道 HappyWan M2：480p 可拉到 45 秒、720p 上限 40 秒，用 duresByRes 分档收敛（2026年12月新增机制）。
-        "lec-59-happywan-m2": { up: "lec-59-happywan-m2", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["adaptive","21:9","16:9","4:3","1:1","3:4","9:16"], ratioDef: "16:9", res: ["480p","720p"], resDef: "720p", dures: [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], duresByRes: { "480p": [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], "720p": [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40] }, modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxPrompt: 18000, sellByRes: { "480p": 6, "720p": 7 } },
-        // HappyWan（MW 渠道）：按次计费，两档同价（成本 2.2，售价成本×2）；480p 与 720p（缺省）均 2–40 秒
-        // （2026年12月站长核实上游时长上限 40 秒，720p 原按 20 秒收敛已放开、duresByRes 移除）；
-        // 画幅 6 档固定（无 auto/adaptive）；仅图片参考（≤50 张、素材总量 ≤50），不支持视频参考（noRefV 站内丢弃）与音频参考（noAud 提交前 400 拦截不扣费）；提示词 ≤20000 字。
-        "lec-mw-happywan": { up: "lec-mw-happywan", nova: true, lec: true, out: "video", unit: "call", rate: 2.2, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["480p","720p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40], modes: ["reference"], maxImg: 50, maxRefTotal: 50, noRefV: true, noAud: true, maxPrompt: 20000, sellByRes: { "480p": 4.4, "720p": 4.4 } },
-        // HappyWan HH 特惠（AM 渠道，2026年12月站长接入）：上游 ID 即 lec-am-happywan-hh，按次固定计费、平时两档同价 3 元/次
-        // （卡上 price_per_request 不分清晰度）；4–45 秒整数、时长不影响价格；画幅 6 档固定（无 auto/adaptive）、缺省 480p+16:9+5 秒；
-        // ≤50 图/≤10 视频/≤10 音频、素材合计 ≤70、提示词 ≤15000 字，参考视频时长约束（总时长 ≤ 生成时长）由上游校验兜底。
-        // 含参考视频时上游实付翻倍（480p 6 元 / 720p 9 元、多段只翻一次）——一口价下该场景的差价靠平时毛利对冲（2026年12月站长定价时已知悉）。
-        // 卡上 first_frame/last_frame 首尾帧模式本站同渠道协议暂不透传（与 lec-mvd-happywan 同口径），仅接 reference 模式。
-        // 售价以站长后台一口价为准（needFixed 守卫未定价拒调用），cost rate 为对账口径。
-        "lec-am-happywan-hh": { up: "lec-am-happywan-hh", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","3:4","4:3","1:1","21:9"], ratioDef: "16:9", res: ["480p","720p"], resDef: "480p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 15000, needFixed: true },
-        // HappyWan（MF 渠道，2026年12月站长接入）：上游 ID 即 lec-mf-happywan，按次分档成本 480p ¥3 / 720p ¥5 / 1080p ¥8.5；
-        // 4–45 秒整数、时长不影响价格；画幅 7 档含 adaptive、缺省 720p+16:9+5 秒；≤50 图/≤10 视频/≤10 音频、素材合计 ≤70、
-        // 提示词 ≤10000 字；视频/音频单段 2–45 秒、累计 ≤45 秒由上游校验兜底。
-        // 携带参考视频时上游另按 ceil(参考视频总秒数)×每秒加价加收（480p +0.1 / 720p +0.144 / 1080p +0.3 元/秒，
-        // 最坏成本 480p 7.5 / 720p 11.48 / 1080p 22 元）——内置分档售价 6/10/17（成本×2）下重度参考视频场景靠平时毛利对冲。
-        // 卡上 first_frame/last_frame 首尾帧模式本站同渠道协议暂不透传（与 lec-mvd-happywan 同口径），仅接 reference 模式。
-        "lec-mf-happywan": { up: "lec-mf-happywan", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","4:3","3:4","1:1","21:9","adaptive"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 10000, sellByRes: { "480p": 6, "720p": 10, "1080p": 17 } },
-        // HappyWan 4.5 Prime（VP 渠道，2026年12月站长接入）：上游 ID 即 lec-vp-happywan-4-5-prime（模型卡逐字一致），
-        // 走 lecapi 平铺协议 POST /v1/videos（Bearer LEC_VIDEO_KEY），任务号加 lcv- 前缀，查询/对账同族通用链路。
-        // 按次分档成本 480p ¥3 / 720p ¥4 / 1080p ¥5（模型卡公开价目表，时长 4–45 秒不改价）；
-        // 画幅七档含 auto（缺省 16:9）、清晰度三档（缺省 720p）、时长 4–45 秒步长 1（上游默认 4 秒；
-        // 站内按次口径未传时长时发最大 45 秒，同价更划算）；≤50 图/≤10 视频/≤10 音频、素材合计 ≤70
-        // （maxRefTotal 提交前拦截不扣费）；单素材 ≤20MiB 与格式约束由上游校验兜底。
-        // 卡上参数表无首尾帧字段，仅接 reference 模式（与 lec-mvd-happywan/lec-mf-happywan 同口径）。
-        // 内置分档售价 = 成本×2（6/8/10 元/次，站长可在「模型定价」一口价覆盖）。
-        "lec-vp-happywan-4-5-prime": { up: "lec-vp-happywan-4-5-prime", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9","auto"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, sellByRes: { "480p": 6, "720p": 8, "1080p": 10 } },
-        // HappyWan 4.5 Prime（HAYA 渠道，2026年12月22日站长接入）：上游 ID 即 lec-haya-happywan-4-5-prime（模型卡逐字一致），
-        // 走 lecapi 平铺协议 POST /v1/videos（Bearer LEC_VIDEO_KEY），任务号加 lcv- 前缀，查询/对账同族通用链路。
-        // 按次分档成本 480p ¥3 / 720p ¥3.5 / 1080p ¥4（模型卡公开价目表，时长 2–45 秒不改价）；
-        // 画幅七档含 adaptive（卡上注明 adaptive 需搭配参考视频；缺省 16:9）、清晰度三档（缺省 720p）、
-        // 时长 2–45 秒步长 1（上游默认 5 秒；站内按次口径未传时长时发最大 45 秒，同价更划算）；
-        // ≤50 图/≤10 视频/≤10 音频、素材合计 ≤70（maxRefTotal 提交前拦截不扣费）；提示词 ≤25000 字；
-        // 单素材 ≤20MiB 与格式约束由上游校验兜底。卡上 first_frame/last_frame 首尾帧模式与普通参考素材互斥，
-        // 本站同渠道协议暂不透传（与 lec-vp/lec-mvd/lec-mf 同口径），仅接 reference 模式。
-        // 内置分档售价 = 成本×2（6/7/8 元/次，站长可在「模型定价」一口价覆盖）。
-        "lec-haya-happywan-4-5-prime": { up: "lec-haya-happywan-4-5-prime", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1","21:9","4:3","3:4","adaptive"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 25000, sellByRes: { "480p": 6, "720p": 7, "1080p": 8 } },
+        "lec-ap-happywan": { up: "lec-ap-happywan", nova: true, lec: true, out: "video", unit: "call", rate: 2.5, ratio: ["auto","16:9","9:16","4:3","3:4","1:1","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, sellByRes: { "480p": 3.75, "720p": 6, "1080p": 11.55 } },
+        "lec-59-happywan-m2": { up: "lec-59-happywan-m2", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["adaptive","21:9","16:9","4:3","1:1","3:4","9:16"], ratioDef: "16:9", res: ["480p","720p"], resDef: "720p", dures: [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], duresByRes: { "480p": [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], "720p": [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40] }, modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxPrompt: 18000, sellByRes: { "480p": 4.5, "720p": 5.25 } },
+        "lec-mw-happywan": { up: "lec-mw-happywan", nova: true, lec: true, out: "video", unit: "call", rate: 2.2, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["480p","720p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40], duresByRes: { "480p": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40], "720p": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20] }, modes: ["reference"], maxImg: 50, maxRefTotal: 50, noRefV: true, noAud: true, maxPrompt: 20000, sellByRes: { "480p": 3.3, "720p": 3.3 } },
+        "lec-am-happywan-hh": { up: "lec-am-happywan-hh", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","3:4","4:3","1:1","21:9"], ratioDef: "16:9", res: ["480p","720p"], resDef: "480p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 15000, sellByRes: { "480p": 4.5, "720p": 8.25 }, sellByResWithVidRef: { "480p": 9, "720p": 13.5 } },
+        "lec-mf-happywan": { up: "lec-mf-happywan-az", nova: true, lec: true, out: "video", unit: "call", rate: 3.8, ratio: ["16:9","9:16","4:3","3:4","1:1","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 50, maxPrompt: 10000, sellByRes: { "480p": 5.7, "720p": 6.75, "1080p": 9.75 } },
+        "lec-vp-happywan-4-5-prime": { up: "lec-vp-happywan-4-5-prime", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9","auto"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, sellByRes: { "480p": 4.5, "720p": 6, "1080p": 7.5 } },
+        "lec-haya-happywan-4-5-prime": { up: "lec-haya-happywan-4-5-prime", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1","21:9","4:3","3:4","adaptive"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 25000, sellByRes: { "480p": 4.5, "720p": 5.25, "1080p": 6 } },
         // ===== 慧心（ailingg.store）第六视频站点（2026年12月20日站长接入，站点共享密钥 HX_VIDEO_KEY + 内置公用钥匙）=====
         // hx:true 走该站自有异步协议：提交 POST {base}/video/generations（Bearer 慧心钥匙；
         // 体 {model_id,prompt,size,seconds(整数秒),resolution,count:1,reference_images/audios/videos:[公网直链字符串数组]}，
@@ -1127,10 +948,10 @@ var makeGen = function () {
         // tierOpts/fpsOpts 单值白名单锁档——算法档与帧率由货号决定，客户端传别的档直接 400 不扣费；res 只开 1080p/2k/4k（站长拍板收窄）。
         // durNoSend：上游无 duration 字段，成片时长=源视频时长；站内预扣按客户端传 duration×每秒售价（缺省 5 秒），结算同表锁定。
         // 成本见列表 CATALOG 注释（元/秒），sellByRes=成本×2 取整到万分位；vidOnly 带图拒绝、minVid 缺源视频拦截、noAud 提交前 400。
-        "lec-mf-ups-f30": { up: "lec-mf-video-upscale", nova: true, lec: true, out: "video", unit: "second", rate: 0.0104, upsell: true, durNoSend: true, vidOnly: true, minVid: 1, maxVid: 1, noAud: true, tierOpts: ["fast"], tierDef: "fast", fpsOpts: [30], fpsDef: 30, res: ["1080p","2k","4k"], resDef: "1080p", sellByRes: { "1080p": 0.0208, "2k": 0.0416, "4k": 0.083 } },
-        "lec-mf-ups-f60": { up: "lec-mf-video-upscale", nova: true, lec: true, out: "video", unit: "second", rate: 0.0208, upsell: true, durNoSend: true, vidOnly: true, minVid: 1, maxVid: 1, noAud: true, tierOpts: ["fast"], tierDef: "fast", fpsOpts: [60], fpsDef: 60, res: ["1080p","2k","4k"], resDef: "1080p", sellByRes: { "1080p": 0.0416, "2k": 0.083, "4k": 0.166 } },
-        "lec-mf-ups-s30": { up: "lec-mf-video-upscale", nova: true, lec: true, out: "video", unit: "second", rate: 0.0362, upsell: true, durNoSend: true, vidOnly: true, minVid: 1, maxVid: 1, noAud: true, tierOpts: ["standard"], tierDef: "standard", fpsOpts: [30], fpsDef: 30, res: ["1080p","2k","4k"], resDef: "1080p", sellByRes: { "1080p": 0.0724, "2k": 0.1446, "4k": 0.289 } },
-        "lec-mf-ups-s60": { up: "lec-mf-video-upscale", nova: true, lec: true, out: "video", unit: "second", rate: 0.0723, upsell: true, durNoSend: true, vidOnly: true, minVid: 1, maxVid: 1, noAud: true, tierOpts: ["standard"], tierDef: "standard", fpsOpts: [60], fpsDef: 60, res: ["1080p","2k","4k"], resDef: "1080p", sellByRes: { "1080p": 0.1446, "2k": 0.289, "4k": 0.578 } },
+        "lec-mf-ups-f30": { up: "lec-mf-video-upscale", nova: true, lec: true, out: "video", unit: "second", rate: 0.0104, upsell: true, durNoSend: true, vidOnly: true, minVid: 1, maxVid: 1, noAud: true, tierOpts: ["fast"], tierDef: "fast", fpsOpts: [30], fpsDef: 30, res: ["1080p","2k","4k"], resDef: "1080p", sellByRes: { "1080p": 0.0156, "2k": 0.0312, "4k": 0.06225 } },
+        "lec-mf-ups-f60": { up: "lec-mf-video-upscale", nova: true, lec: true, out: "video", unit: "second", rate: 0.0208, upsell: true, durNoSend: true, vidOnly: true, minVid: 1, maxVid: 1, noAud: true, tierOpts: ["fast"], tierDef: "fast", fpsOpts: [60], fpsDef: 60, res: ["1080p","2k","4k"], resDef: "1080p", sellByRes: { "1080p": 0.0312, "2k": 0.06225, "4k": 0.1245 } },
+        "lec-mf-ups-s30": { up: "lec-mf-video-upscale", nova: true, lec: true, out: "video", unit: "second", rate: 0.0362, upsell: true, durNoSend: true, vidOnly: true, minVid: 1, maxVid: 1, noAud: true, tierOpts: ["standard"], tierDef: "standard", fpsOpts: [30], fpsDef: 30, res: ["1080p","2k","4k"], resDef: "1080p", sellByRes: { "1080p": 0.0543, "2k": 0.10845, "4k": 0.21675 } },
+        "lec-mf-ups-s60": { up: "lec-mf-video-upscale", nova: true, lec: true, out: "video", unit: "second", rate: 0.0723, upsell: true, durNoSend: true, vidOnly: true, minVid: 1, maxVid: 1, noAud: true, tierOpts: ["standard"], tierDef: "standard", fpsOpts: [60], fpsDef: 60, res: ["1080p","2k","4k"], resDef: "1080p", sellByRes: { "1080p": 0.10845, "2k": 0.21675, "4k": 0.43335 } },
         // GM 3.1 Flash（又名 NB 2，NB Pro 的高速版，全能直连）：走平铺协议 /v1/images/generations
         // （api:"images"），清晰度字段名是 size（0.5K~4K 缺省 2K）、比例十五档含 1:4/1:8 极端比例；
         // 参考图最多 14 张、单张 ≤10MB（maxB64 按 Base64 载荷换算拦 10MB）；thinking_level 两档
@@ -1162,7 +983,7 @@ var makeGen = function () {
         // 模型卡成本 1K/2K 0.1、4K 0.12、8K 0.3 元每张（rate 0 仅作记账口径）；售价成本×2 挂系统设置
         // 「生图分档售价表」（low|1k/2k=0.2、low|4k=0.24、low|8k=0.6，键小写口径与本模型无质量档一致），
         // needFixed 分档表命中即放行；环境漏配表时拒单而非零扣费。
-        "lec-ty-nano-banana-3": { up: "lec-ty-nano-banana-3", nova: true, lec: true, api: "images", out: "image", unit: "call", rate: 0, ratio: ["1:1","16:9","9:16","4:3","3:4","3:2","2:3"], ratio_key: "aspect_ratio", res: ["1K","2K","4K","8K"], res_key: "resolution", resDef: "1K", maxImg: 14, maxB64: 13400000, needFixed: true },
+        "lec-ty-nano-banana-3": { up: "lec-ty-nano-banana-3", nova: true, lec: true, api: "images", out: "image", unit: "call", rate: 0.1, ratio: ["1:1","16:9","9:16","4:3","3:4","3:2","2:3"], ratio_key: "aspect_ratio", res: ["1K","2K","4K","8K"], res_key: "resolution", resDef: "1K", maxImg: 14, maxB64: 13400000, sellByRes: { "1k": 0.15, "2k": 0.15, "4k": 0.18, "8k": 0.45 } },
         // Midjourney 8.2（MW 渠道，2026年12月站长接入，上游 ID 即站内货号）：lecapi 同族平铺协议 api:"images"，任务轮询同族通用链路。
         // 卡标固定 1K PNG 出图、无清晰度参数（noRes 不发 size/resolution；resDef 仅作 sellByRes 与查价兜底键）、
         // 画幅 5 档缺省 1:1、prompt ≤8000 字；垫图 ≤5 张（卡标只收公网直链，本站转存段兼容，单张拦 10MB 同族口径）。
@@ -15165,15 +14986,35 @@ var makeGen = function () {
           // 预扣与结算同表锁定一口价（upstreamCostReal 恒 false），与目录 tier 展示同口径。
           // 档位查不到（如缺省未传）按 resDef 档，保证「扣费档位 = 提交档位」。
           if (em.sellByRes && typeof em.sellByRes === "object") {
-            var __srTab = em.sellByRes;
-            var __srRes = String(b.resolution == null ? "" : b.resolution).toLowerCase();
-            var __srP = Number(__srTab[__srRes]) || 0;
+            var __srRes = String(b.resolution == null ? "" : b.resolution).toLowerCase() || String(em.resDef || "").toLowerCase();
+            var __srP = 0;
+            // 1) 视频超分 60 档全规格矩阵：tier:resolution:fps（元/秒，严格按上游 ×1.5）
+            if (em.sellByUpscale && typeof em.sellByUpscale === "object") {
+              var __uTier = String(b.tier || em.tierDef || "fast").toLowerCase();
+              var __uFps = String(b.fps || em.fpsDef || "30");
+              __srP = Number(em.sellByUpscale[__uTier + ":" + __srRes + ":" + __uFps]) || 0;
+            }
+            // 2) 含参考视频加价表（如 lec-am-happywan-hh：480p 4.5->9.0 / 720p 8.25->13.5）
+            if (!__srP && em.sellByResWithVidRef && typeof em.sellByResWithVidRef === "object") {
+              var __hasVidRef =
+                (Array.isArray(b.videos) && b.videos.length > 0) ||
+                (Array.isArray(b.reference_video_urls) && b.reference_video_urls.length > 0) ||
+                !!b.video_url;
+              if (__hasVidRef) {
+                __srP = Number(em.sellByResWithVidRef[__srRes]) || Number(em.sellByResWithVidRef[String(em.resDef || "").toLowerCase()]) || 0;
+              }
+            }
+            // 3) 常规分辨率分档表 sellByRes
             if (!__srP) {
-              __srP = Number(__srTab[String(em.resDef || "").toLowerCase()]) || 0;
+              var __srTab = em.sellByRes;
+              __srP = Number(__srTab[__srRes]) || 0;
               if (!__srP) {
-                var __srK = Object.keys(__srTab);
-                for (var __sri = 0; __sri < __srK.length; __sri++)
-                  if ((Number(__srTab[__srK[__sri]]) || 0) > 0) { __srP = Number(__srTab[__srK[__sri]]); break; }
+                __srP = Number(__srTab[String(em.resDef || "").toLowerCase()]) || 0;
+                if (!__srP) {
+                  var __srK = Object.keys(__srTab);
+                  for (var __sri = 0; __sri < __srK.length; __sri++)
+                    if ((Number(__srTab[__srK[__sri]]) || 0) > 0) { __srP = Number(__srTab[__srK[__sri]]); break; }
+                }
               }
             }
             if (em.unit === "second") {
@@ -18904,11 +18745,19 @@ routerAdd("POST", "/v1/messages", function (ev) {
     function __cny1k(usd) {
       return Math.round(usd * __FX * __MK * 100000) / 100000;
     }
-    function __tokCost(c, inT, outT) {
-      return Math.max(
-        ((Number(inT) || 0) * c.in + (Number(outT) || 0) * c.out) / 1000,
-        Number(c.base) || 0.01,
-      );
+    function __tokCost(c, inT, outT, crT) {
+      var inN = Number(inT) || 0;
+      var outN = Number(outT) || 0;
+      var crN = Math.min(inN, Math.max(0, Number(crT) || 0));
+      var useLong = Number(c.longCtxThreshold) > 0 && inN > Number(c.longCtxThreshold);
+      var inRate = useLong && Number(c.inLong) > 0 ? Number(c.inLong) : Number(c.in || 0);
+      var outRate = useLong && Number(c.outLong) > 0 ? Number(c.outLong) : Number(c.out || 0);
+      var crRate = useLong && Number(c.inCacheLong) > 0
+        ? Number(c.inCacheLong)
+        : (Number(c.inCache) > 0 ? Number(c.inCache) : inRate);
+      var normalIn = Math.max(0, inN - crN);
+      var floor = c.direct === "lec" ? 0.0001 : (Number(c.base) || 0.01);
+      return Math.max((normalIn * inRate + crN * crRate + outN * outRate) / 1000, floor);
     }
     function __tc(up, base, inUsd, outUsd, mx) {
       return {
@@ -18955,31 +18804,16 @@ routerAdd("POST", "/v1/messages", function (ev) {
       // 与 llm_v1 文本网关、/v1/models 目录的 dsx 条目同价。
       "dsx-v41-flash": { upstream: "deepseek-v4.1-flash", base: 0.01, max: 8192, in: 0.00057, out: 0.00226, direct: "1a2" },
       "mmx-m31-flash": { upstream: "MiniMax-M3.1-Flash", base: 0.01, max: 8192, in: 0.00216, out: 0.00648, direct: "minimax" },
-      // lecapi 聊天直连（2026-12-11 站长接入两款）：direct:"lec" → Key 读站点设置 LEC_CHAT_KEY，
-      // 未单独配置时回退复用视频渠道的 LEC_VIDEO_KEY（同一 lecapi 站点密钥）；不进会员密钥池、会员免绑 Key，
-      // 平台单价 × 实际 token 结算。上游为动态计费渠道，站长未在定价页设好输入/输出单价前拦截调用（needPrice），
-      // 后台设价后展示与扣费同步生效。
-      // 2026-12-23 站长拍板「按上游实付 ×1.5 设价」：价格清单接口拿到实付口径（Argon 单档 输入 ¥1.22 / 输出 ¥6.66；
-      // Sol 按上下文分档，≤272K 档 输入 ¥0.352 / 输出 ¥1.76，>272K 翻倍——长档敞口与 astra 同口径已知），
-      // 烧录售价 Argon ¥1.83/¥9.99、Sol ¥0.528/¥2.64 每百万 Token，needPrice 拦截随之解除、上架即可调用，定价页固定价仍可覆盖。
-      "gemini-4-argon": { upstream: "gemini-4-argon", base: 0.01, max: 16384, in: 0.00183, out: 0.00999, direct: "lec" },
-      "gpt-6.1-sol": { upstream: "gpt-6.1-sol", base: 0.01, max: 16384, in: 0.000528, out: 0.00264, direct: "lec" },
-      // Gemini 4 Neon（lecapi 聊天直连，2026-12-22 站长接入）：模型卡已给明上游实付单价
-      // （输入 ¥1.485 / 输出 ¥7.425 每百万 Token），按「实付 ×1.5」直接烧录售价（元/千token），
-      // 故不带 needPrice、上架即可调用；站长日后在定价页设固定价仍整体优先覆盖。
-      "gemini-4-neon": { upstream: "gemini-4-neon", base: 0.01, max: 16384, in: 0.0022275, out: 0.0111375, direct: "lec" },
-      // DeepSeek V4.1 Flash（KR）（lecapi 聊天直连，2026-12-22 站长接入）：模型卡已给明上游实付单价
-      // （输入 ¥0.0825 / 输出 ¥0.33 每百万 Token），按「实付 ×1.5」直接烧录售价（元/千token）；
-      // max 取 8192 与同系货号 dsx-v41-flash 保持一致。不带 needPrice、上架即可调用，定价页固定价可覆盖。
-      "deepseek-v4.1-flash-kr": { upstream: "deepseek-v4.1-flash-kr", base: 0.01, max: 8192, in: 0.00012375, out: 0.000495, direct: "lec" },
-      // 2026-12-22 站长接入 lecapi 三款（同渠道同密钥回退链，实付 ×1.5 直写售价，定价页可覆盖）：
-      // Astra 上游按上下文长度分档（>272K 档实付约翻倍），此处按标准档定价，长档差价为已知毛利敞口；
-      // max 沿用 lec 系 16384 口径。
-      // 2026-12-23 上游把 -kr 变体撤册（model is unpublished），主渠道 gpt-6.3-astra 仍在册且实测可用；
-      // 货号名对外不变，仅 upstream 切到主渠道（照 MAGI-2 换渠道不改名先例，与 llm_v1 文本网关同步）。
-      "gpt-6.3-astra-kr": { upstream: "gpt-6.3-astra", base: 0.01, max: 16384, in: 0.000528, out: 0.00264, direct: "lec" },
-      "claude-opus-5-5": { upstream: "claude-opus-5-5", base: 0.01, max: 16384, in: 0.00033, out: 0.00165, direct: "lec" },
-      "claude-fable-5": { upstream: "claude-fable-5", base: 0.01, max: 16384, in: 0.0018975, out: 0.0094875, direct: "lec" },
+      // lecapi 聊天直连（严格按 api.lecapi.net 上游实付 ×1.5，元/千token，含长上下文与缓存分档）
+      "gemini-4-argon": { upstream: "gemini-4-argon", base: 0.0001, max: 16384, in: 0.00183, out: 0.00999, direct: "lec" },
+      "gpt-6.1-sol": { upstream: "gpt-6.1-sol", base: 0.0001, max: 16384, in: 0.000528, out: 0.00264, inCache: 0.0000264, longCtxThreshold: 272000, inLong: 0.001056, outLong: 0.00528, inCacheLong: 0.0000528, direct: "lec" },
+      "gemini-4-neon": { upstream: "gemini-4-neon", base: 0.0001, max: 16384, in: 0.0022275, out: 0.0111375, inCache: 0.000111375, direct: "lec" },
+      "gemini-4-hydrogen": { upstream: "gemini-4-hydrogen", base: 0.0001, max: 16384, in: 0.00111375, out: 0.00556875, inCache: 0.0000556875, direct: "lec" },
+      "gemini-4-carbon": { upstream: "gemini-4-carbon", base: 0.0001, max: 16384, in: 0.00297, out: 0.01485, inCache: 0.0001485, direct: "lec" },
+      "deepseek-v4.1-flash-kr": { upstream: "deepseek-v4.1-flash-kr", base: 0.0001, max: 8192, in: 0.00012375, out: 0.000495, inCache: 0.000002475, direct: "lec" },
+      "gpt-6.3-astra-kr": { upstream: "gpt-6.3-astra-kr", base: 0.0001, max: 16384, in: 0.000528, out: 0.00264, inCache: 0.0000264, longCtxThreshold: 272000, inLong: 0.001056, outLong: 0.00396, inCacheLong: 0.0000528, direct: "lec" },
+      "claude-opus-5-5": { upstream: "claude-opus-5-5", base: 0.0001, max: 16384, in: 0.0033, out: 0.0165, inCache: 0.000165, direct: "lec" },
+      "claude-fable-5": { upstream: "claude-fable-5", base: 0.0001, max: 16384, in: 0.018975, out: 0.094875, inCache: 0.0018975, direct: "lec" },
       "gpt-5.5": __tc("openai/gpt-5.5", 0.03, 0.005, 0.03),
       "gpt-5.5-pro": __tc("openai/gpt-5.5-pro", 0.1, 0.03, 0.18),
       "claude-sonnet-5": __tc("anthropic/claude-sonnet-5", 0.02, 0.0016, 0.008),
@@ -19888,10 +19722,19 @@ routerAdd("POST", "/v1/messages", function (ev) {
         try {
           var __inTok = Number(__uu.prompt_tokens || __uu.input_tokens || 0) || 0;
           var __outTok = Number(__uu.completion_tokens || __uu.output_tokens || 0) || 0;
+          var __crTok =
+            Number(
+              (__uu.prompt_tokens_details && __uu.prompt_tokens_details.cached_tokens) ||
+                __uu.cache_read_input_tokens ||
+                0,
+            ) || 0;
           if ((__inTok > 0 || __outTok > 0) && textCfg) {
+            var __isLecMsg = textCfg.direct === "lec";
+            var __msgFloor = __isLecMsg ? 0.0001 : (Number(textCfg.base) || 0.01);
+            var __msgScale = __isLecMsg ? 10000 : 100;
             finalMsgCost = Math.max(
-              Number(textCfg.base) || 0.01,
-              Math.round(__tokCost(textCfg, __inTok, __outTok) * discount * 100) / 100,
+              __msgFloor,
+              Math.round(__tokCost(textCfg, __inTok, __outTok, __crTok) * discount * __msgScale) / __msgScale,
             );
           }
         } catch (_) {}

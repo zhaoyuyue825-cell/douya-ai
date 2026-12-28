@@ -106,9 +106,20 @@ function makeDouyaChat() {
     function cnyPer1k(usd) {
       return Math.round(usd * FX * MARKUP * 100000) / 100000;
     }
-    function tokenCost(cfg, inTok, outTok) {
-      var p = (cpg(inTok, cfg.in) + cpg(outTok, cfg.out)) / 1000;
-      return Math.max(p, Number(cfg.base) || 0.01);
+    function tokenCost(cfg, inTok, outTok, cacheReadTok) {
+      var inN = Number(inTok) || 0;
+      var outN = Number(outTok) || 0;
+      var crN = Math.min(inN, Math.max(0, Number(cacheReadTok) || 0));
+      var useLong = Number(cfg.longCtxThreshold) > 0 && inN > Number(cfg.longCtxThreshold);
+      var inRate = useLong && Number(cfg.inLong) > 0 ? Number(cfg.inLong) : Number(cfg.in || 0);
+      var outRate = useLong && Number(cfg.outLong) > 0 ? Number(cfg.outLong) : Number(cfg.out || 0);
+      var crRate = useLong && Number(cfg.inCacheLong) > 0
+        ? Number(cfg.inCacheLong)
+        : (Number(cfg.inCache) > 0 ? Number(cfg.inCache) : inRate);
+      var normalIn = Math.max(0, inN - crN);
+      var p = (cpg(normalIn, inRate) + cpg(crN, crRate) + cpg(outN, outRate)) / 1000;
+      var floor = cfg.direct === "lec" ? 0.0001 : (Number(cfg.base) || 0.01);
+      return Math.max(p, floor);
     }
     function cpg(tok, cnyPer1k) {
       return (Number(tok) || 0) * Number(cnyPer1k || 0);
@@ -189,67 +200,82 @@ function makeDouyaChat() {
         direct: "1a2",
         max: 8192,
       }),
-      // ---- lecapi 文本直连（2026-12-22 站长接入 Gemini 4 Neon，与 api_v1 Messages 网关同货号同价）----
-      // direct:"lec" → 上游 https://api.lecapi.net/v1/chat/completions，Key 读站点设置 LEC_CHAT_KEY，
-      // 未单独配置时回退复用视频渠道的 LEC_VIDEO_KEY（同一 lecapi 站点密钥）；不进会员密钥池、会员免绑 Key。
-      // 单价口径：上游实付 输入 ¥1.485 / 输出 ¥7.425 每百万 Token ×1.5 = 输入 ¥2.2275 / 输出 ¥11.1375
-      // 每百万 Token（人民币元/千token，经 extra 直接覆盖，与目录展示严格一致），定价页固定价可整体覆盖。
-      "gemini-4-neon": modelCfg("gemini-4-neon", 0.01, 0, 0, {
+      // ---- lecapi 文本直连（严格按上游 api.lecapi.net 实付单价 ×1.5，精确到元/千token，含长上下文与缓存分档）----
+      "gemini-4-neon": modelCfg("gemini-4-neon", 0.0001, 0, 0, {
         direct: "lec",
         max: 16384,
         in: 0.0022275,
         out: 0.0111375,
+        inCache: 0.000111375,
+        vision: true,
       }),
-      // DeepSeek V4.1 Flash（KR）（2026-12-22 站长接入，与 api_v1 同货号同价）：
-      // 上游实付 输入 ¥0.0825 / 输出 ¥0.33 每百万 Token ×1.5 = 输入 ¥0.12375 / 输出 ¥0.495
-      // 每百万 Token（元/千token 经 extra 直写，与目录展示一致）；max 8192 同 dsx-v41-flash 系口径。
-      "deepseek-v4.1-flash-kr": modelCfg("deepseek-v4.1-flash-kr", 0.01, 0, 0, {
+      "gemini-4-hydrogen": modelCfg("gemini-4-hydrogen", 0.0001, 0, 0, {
+        direct: "lec",
+        max: 16384,
+        in: 0.00111375,
+        out: 0.00556875,
+        inCache: 0.0000556875,
+        vision: true,
+      }),
+      "gemini-4-carbon": modelCfg("gemini-4-carbon", 0.0001, 0, 0, {
+        direct: "lec",
+        max: 16384,
+        in: 0.00297,
+        out: 0.01485,
+        inCache: 0.0001485,
+        vision: true,
+      }),
+      "deepseek-v4.1-flash-kr": modelCfg("deepseek-v4.1-flash-kr", 0.0001, 0, 0, {
         direct: "lec",
         max: 8192,
         in: 0.00012375,
         out: 0.000495,
+        inCache: 0.000002475,
       }),
-      // 2026-12-22 站长接入 lecapi 三款（与 api_v1 同货号同价，extra 直写元/千token 价）：
-      // Astra 上游按上下文长度分档计费（>272K 实付约翻倍），按标准档定价，长档差价可在定价页上调；
-      // Opus 5.5 实付 ¥2.2/¥11、Fable 5 实付 ¥12.65/¥63.25 每百万 Token，×1.5 后如下。
-      // 2026-12-23 上游把 -kr 变体撤册（model is unpublished），主渠道 gpt-6.3-astra 仍在册且实测可用；
-      // 货号名对外不变（既有客户端在用），仅上游 model_id 切到主渠道（照 MAGI-2 换渠道不改名先例）。
-      "gpt-6.3-astra-kr": modelCfg("gpt-6.3-astra", 0.01, 0, 0, {
+      "gpt-6.3-astra-kr": modelCfg("gpt-6.3-astra-kr", 0.0001, 0, 0, {
         direct: "lec",
         max: 16384,
         in: 0.000528,
         out: 0.00264,
+        inCache: 0.0000264,
+        longCtxThreshold: 272000,
+        inLong: 0.001056,
+        outLong: 0.00396,
+        inCacheLong: 0.0000528,
         vision: true,
       }),
-      "claude-opus-5-5": modelCfg("claude-opus-5-5", 0.01, 0, 0, {
+      "claude-opus-5-5": modelCfg("claude-opus-5-5", 0.0001, 0, 0, {
         direct: "lec",
         max: 16384,
-        in: 0.00033,
-        out: 0.00165,
+        in: 0.0033,
+        out: 0.0165,
+        inCache: 0.000165,
         vision: true,
       }),
-      "claude-fable-5": modelCfg("claude-fable-5", 0.01, 0, 0, {
+      "claude-fable-5": modelCfg("claude-fable-5", 0.0001, 0, 0, {
         direct: "lec",
         max: 16384,
-        in: 0.0018975,
-        out: 0.0094875,
+        in: 0.018975,
+        out: 0.094875,
+        inCache: 0.0018975,
         vision: true,
       }),
-      // 2026-12-23 补齐：Gemini 4 Argon / GPT 6.1 Sol（2026-12-11 已接入 Messages 网关的两款 lecapi 直连）
-      // 此前只有 api_v1 /v1/messages 认识它们，本网关目录挂着货号但分发表缺条目，全部请求被「未知文本模型」拦死。
-      // 定价同日站长拍板「上游实付 ×1.5」烧录（实付口径取自上游价格清单接口）：
-      // Argon 实付 ¥1.22/¥6.66 → 售 ¥1.83/¥9.99；Sol ≤272K 档实付 ¥0.352/¥1.76 → 售 ¥0.528/¥2.64（元/千token，与目录展示一致）。
-      "gemini-4-argon": modelCfg("gemini-4-argon", 0.01, 0, 0, {
+      "gemini-4-argon": modelCfg("gemini-4-argon", 0.0001, 0, 0, {
         direct: "lec",
         max: 16384,
         in: 0.00183,
         out: 0.00999,
       }),
-      "gpt-6.1-sol": modelCfg("gpt-6.1-sol", 0.01, 0, 0, {
+      "gpt-6.1-sol": modelCfg("gpt-6.1-sol", 0.0001, 0, 0, {
         direct: "lec",
         max: 16384,
         in: 0.000528,
         out: 0.00264,
+        inCache: 0.0000264,
+        longCtxThreshold: 272000,
+        inLong: 0.001056,
+        outLong: 0.00528,
+        inCacheLong: 0.0000528,
       }),
       // ---- 旗舰款 ----
       "gpt-5.5": modelCfg("openai/gpt-5.5", 0.03, 0.005, 0.03),
@@ -1046,10 +1072,17 @@ function makeDouyaChat() {
         var __inTok = Number(__u.prompt_tokens || __u.input_tokens || __u.promptTokens || 0) || 0;
         var __outTok =
           Number(__u.completion_tokens || __u.output_tokens || __u.completionTokens || 0) || 0;
+        var __crTok =
+          Number(
+            (__u.prompt_tokens_details && __u.prompt_tokens_details.cached_tokens) ||
+              __u.cache_read_input_tokens ||
+              0,
+          ) || 0;
         if (__inTok > 0 || __outTok > 0) {
+          var __floor = cfg.direct === "lec" ? 0.0001 : (Number(cfg.base) || 0.01);
           finalCost = Math.max(
-            Number(cfg.base) || 0.01,
-            Math.round(tokenCost(cfg, __inTok, __outTok) * discount * 10000) / 10000,
+            __floor,
+            Math.round(tokenCost(cfg, __inTok, __outTok, __crTok) * discount * 10000) / 10000,
           );
         }
       } catch (_) {}

@@ -1,4 +1,6 @@
+import { useState } from "react"
 import { ModelCard } from "./ModelCard"
+import { ModelDetailDialog } from "./ModelDetailDialog"
 import type { ModelInfo } from "@/lib/api"
 import { resolveSubKind, subKindLabel, type ModelTopTab, type ModelSubKind } from "@/lib/modelCategory"
 
@@ -26,6 +28,12 @@ export function ModelGrid({ models, cn, price, onCopy, loading, topTab }: {
   loading: boolean
   topTab: ModelTopTab
 }) {
+  const [selected, setSelected] = useState<{ model: ModelInfo; cnName: string; sell: number } | null>(null)
+
+  const handleSelect = (model: ModelInfo, cnName: string, sell: number) => {
+    setSelected({ model, cnName, sell })
+  }
+
   if (loading) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4">
@@ -41,23 +49,30 @@ export function ModelGrid({ models, cn, price, onCopy, loading, topTab }: {
     )
   }
 
-  // 语言模型：不拆子类，直接按价格排列
-  if (topTab === "text") {
-    const sorted = sortByPrice(models)
+  const renderCard = (m: ModelInfo) => {
+    const p = price[m.id] || { base: 0, sell: m.price, kind: m.kind }
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4">
-        {sorted.map((m) => {
-          const p = price[m.id] || { base: 0, sell: m.price, kind: m.kind }
-          return (
-            <ModelCard key={m.id} model={m} cnName={cn[m.id] || m.cn_name || m.id} sell={p.sell} tier={null} onCopy={onCopy} />
-          )
-        })}
-      </div>
+      <ModelCard
+        key={m.id}
+        model={m}
+        cnName={cn[m.id] || m.cn_name || m.id}
+        sell={p.sell}
+        tier={null}
+        onCopy={onCopy}
+        onSelect={handleSelect}
+      />
     )
   }
 
-  // 「全部」：先按大类分三段（语言/生图/视频），每段内按价格
-  if (topTab === "all") {
+  let content: React.ReactNode
+  if (topTab === "text") {
+    const sorted = sortByPrice(models)
+    content = (
+      <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4">
+        {sorted.map(renderCard)}
+      </div>
+    )
+  } else if (topTab === "all") {
     const text = sortByPrice(models.filter((m) => m.kind === "text"))
     const image = sortByPrice(models.filter((m) => m.kind === "image"))
     const video = sortByPrice(models.filter((m) => m.kind === "video"))
@@ -65,7 +80,7 @@ export function ModelGrid({ models, cn, price, onCopy, loading, topTab }: {
     if (text.length) blocks.push({ title: "语言模型", list: text })
     if (image.length) blocks.push({ title: "生图模型", list: image })
     if (video.length) blocks.push({ title: "视频模型", list: video })
-    return (
+    content = (
       <div className="space-y-8">
         {blocks.map((b) => (
           <section key={b.title}>
@@ -75,12 +90,25 @@ export function ModelGrid({ models, cn, price, onCopy, loading, topTab }: {
               <span className="text-xs text-muted-foreground">{b.list.length} 个</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4">
-              {b.list.map((m) => {
-                const p = price[m.id] || { base: 0, sell: m.price, kind: m.kind }
-                return (
-                  <ModelCard key={m.id} model={m} cnName={cn[m.id] || m.cn_name || m.id} sell={p.sell} tier={null} onCopy={onCopy} />
-                )
-              })}
+              {b.list.map(renderCard)}
+            </div>
+          </section>
+        ))}
+      </div>
+    )
+  } else {
+    const groups = groupBySub(models)
+    content = (
+      <div className="space-y-8">
+        {groups.map((g) => (
+          <section key={g.sub}>
+            <div className="mb-3 flex items-center gap-2">
+              <span className="h-4 w-1 rounded-full bg-primary" />
+              <h3 className="text-sm font-semibold text-foreground">{g.label}</h3>
+              <span className="text-xs text-muted-foreground">{g.items.length} 个</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4">
+              {g.items.map(renderCard)}
             </div>
           </section>
         ))}
@@ -88,27 +116,17 @@ export function ModelGrid({ models, cn, price, onCopy, loading, topTab }: {
     )
   }
 
-  // 生图 / 视频：按子类分组
-  const groups = groupBySub(models)
   return (
-    <div className="space-y-8">
-      {groups.map((g) => (
-        <section key={g.sub}>
-          <div className="mb-3 flex items-center gap-2">
-            <span className="h-4 w-1 rounded-full bg-primary" />
-            <h3 className="text-sm font-semibold text-foreground">{g.label}</h3>
-            <span className="text-xs text-muted-foreground">{g.items.length} 个</span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4">
-            {g.items.map((m) => {
-              const p = price[m.id] || { base: 0, sell: m.price, kind: m.kind }
-              return (
-                <ModelCard key={m.id} model={m} cnName={cn[m.id] || m.cn_name || m.id} sell={p.sell} tier={null} onCopy={onCopy} />
-              )
-            })}
-          </div>
-        </section>
-      ))}
-    </div>
+    <>
+      {content}
+      <ModelDetailDialog
+        model={selected?.model || null}
+        cnName={selected?.cnName || ""}
+        sell={selected?.sell || 0}
+        open={!!selected}
+        onOpenChange={(v) => { if (!v) setSelected(null) }}
+        onCopy={onCopy}
+      />
+    </>
   )
 }

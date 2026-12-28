@@ -65,6 +65,7 @@ export function resolveSubKind(m: ModelInfo): ModelSubKind {
 // （旧的按货号逐一白名单已废弃删除；历史货号名仍保留在用量记录的展示映射里。）
 export function isFeaturedModel(m: { id: string; kind?: string }): boolean {
   if (/^erchun-/i.test(m.id)) return m.kind === "image" || m.kind === "video"
+  if (m.kind === "text") return true
   return /^(omni|lec|dsx|ag)-/i.test(m.id)
 }
 
