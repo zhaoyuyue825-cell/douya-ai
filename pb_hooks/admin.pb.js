@@ -107,7 +107,8 @@ routerAdd("POST", "/api/admin/login", function (c) {
       return c.json(400, { ok: false, error: "captcha_wrong", message: "验证码错误，请重新输入" });
     }
     capConsume();
-    if (account.toLowerCase() !== "admin") {
+    var expectedAccount = String($os.getenv("ADMIN_ACCOUNT") || "admin").trim().toLowerCase();
+    if (account.toLowerCase() !== expectedAccount) {
       recordFail();
       return c.json(401, { ok: false, error: "wrong_account", message: "账号或密码错误" });
     }
@@ -116,7 +117,7 @@ routerAdd("POST", "/api/admin/login", function (c) {
       return c.json(401, { ok: false, error: "wrong_password", message: "账号或密码错误" });
     }
     clearFail();
-    return c.json(200, { ok: true, account: "admin" });
+    return c.json(200, { ok: true, account: expectedAccount });
   } catch (err) {
     var msg = String((err && err.message) || err);
     return c.json(500, {
