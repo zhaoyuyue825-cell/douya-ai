@@ -82,40 +82,13 @@ routerAdd("GET", "/v1/models", function (e) {
     "lec-am-minimax-h3-official": { kind: "video", base: 2.25, tier: { "768p": 2.25, "1440p": 2.25 }, cn: "MiniMax H3 官方版视频（AM 渠道·按次）" },
     "lec-ld-qn-2-5": { kind: "video", base: 5.25, tier: { "720p": 5.25 }, cn: "QN 2.5 Flash 视频（LD 渠道·720p·按次）" },
     "lec-ty-wan-3-0-w-1055": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 4.5, "1080p": 6 }, cn: "Wan 3.0 W 1055 视频（TY 渠道·按次）" },
-    "lec-mvd-happywan": { kind: "video", base: 5.25, tier: { "480p": 5.25, "720p": 6, "1080p": 8.4 }, cn: "HappyWan Prime 视频（MVD 渠道·480p/720p/1080p·按次）" },
     "lec-mf-magi-2": { kind: "video", base: 5.25, tier: { "1080p": 5.25 }, cn: "MAGI-2 视频（MVD 渠道·1080p·按次）" },
     "lec-vg-seedance-2-0-fast-cc": { kind: "video", base: 1.95, cn: "Seedance 2.0 快速视频（VG 渠道·按次）" },
     "lec-am-seedance-2-0-fast-dola": { kind: "video", base: 1.95, cn: "Seedance 2.0 快速视频（AM 渠道·按次）" },
     "lec-md-seedance-2-0-900-720p": { kind: "video", base: 1.35, tier: { "720p": 1.35 }, cn: "QN 2.0 900 视频（MD 渠道·720p·按次）" },
-    // ===== genvi（AI工作台）第三视频站点首款（2026年12月接入，站点共享密钥 GENVI_VIDEO_KEY）=====
-    // 站长指定：接 47-Happywan-超720-300积分 一款，售价沿用站内 HappyWan 现价 5 元/次（一口价内置表，管理员可覆盖）。
-    "gv-happywan-720": { kind: "video", base: 5, tier: { "720p": 5 }, cn: "HappyWan 超720 视频（Genvi 渠道·按次）" },
-    // 2026年12月站长要求加接该站其余三款 Happywan（超720 上游异常日的备选），售价按 300点=5元 成本比例折算。
-    "gv-happywan-480": { kind: "video", base: 5, tier: { "480p": 5 }, cn: "HappyWan 480 视频（Genvi 渠道·按次）" },
-    "gv-happywan-n720": { kind: "video", base: 9, tier: { "720p": 9 }, cn: "HappyWan 原生720 视频（Genvi 精准渠道·按次）" },
-    "gv-happywan-10": { kind: "video", base: 4, tier: { "720p": 4 }, cn: "HappyWan 1.0 视频（Genvi 经济渠道·按次·20秒内）" },
-    // genvi 生图货号（2026年12月站长加接）：上游 gpt-image-2.6，该站生图与视频共用同一提交通道。
-    // 该站点无公开接口文档、积分价站外拿不到——base 0 占位 + needFixed 守卫，站长在「模型定价」设好一口价前拒单。
     "gv-gptimage26": { kind: "image", base: 0, cn: "G-2.6 生图（Genvi 渠道·按次）" },
-    // HY（幻境工厂）第四视频站点两款 HappyWan（2026年12月站长接入）：按次一口价，上游单价由站长给定（3.5 元/条），
-    // 售价未定（base 0 + needFixed 守卫，站长在「模型定价」设好每条一口价后才放行）。
-    "hy-happywan-480": { kind: "video", base: 0, cn: "HappyWan 视频（HY 幻境渠道·480p·按次·45秒内）" },
-    "hy-happywan-720": { kind: "video", base: 0, cn: "HappyWan 视频（HY 幻境渠道·720p超分·按次·45秒内）" },
-    // HY 第三款：HappyWan 原生 720p（2026年12月站长加接）：上游按次 4 元（公开定价表 4 元档货号 Happywan-4.0，
-    // 全表 4 元仅此一号；带分辨率标的 720 档均为其他价位），售价成本×2 挂模型定价一口价 8 元每条。
-    "hy-happywan-n720": { kind: "video", base: 0, cn: "HappyWan 视频（HY 幻境渠道·原生720p·按次·45秒内）" },
-    // A创作（fanai.ljvideo.cn）第五视频站点两款 HappyWan（2026年12月站长接入）：上游按次计费
-    //（480P 3.5 积分/次、720P 5 积分/次，报价接口实测），售价未定（base 0 + needFixed 守卫，
-    // 站长在「模型定价」设好每条一口价后才放行）。
-    "fc-happywan-480": { kind: "video", base: 0, cn: "HappyWan 视频（A创作渠道·480p·按次·45秒内）" },
-    "fc-happywan-720": { kind: "video", base: 0, cn: "HappyWan 视频（A创作渠道·720p·按次·45秒内）" },
-    "lec-ap-happywan": { kind: "video", base: 3.75, tier: { "480p": 3.75, "720p": 6, "1080p": 11.55 }, cn: "HappyWan 视频（AP 渠道·按次）" },
-    "lec-59-happywan-m2": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 5.25 }, cn: "HappyWan M2 视频（59 渠道·按次）" },
-    "lec-mw-happywan": { kind: "video", base: 3.3, tier: { "480p": 3.3, "720p": 3.3 }, cn: "HappyWan 视频（MW 渠道·480p/720p·按次）" },
-    "lec-am-happywan-hh": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 8.25, "480p_vid": 9, "720p_vid": 13.5 }, cn: "HappyWan HH 特惠视频（AM 渠道·480p/720p·按次）" },
-    "lec-mf-happywan": { kind: "video", base: 5.7, tier: { "480p": 5.7, "720p": 6.75, "1080p": 9.75 }, cn: "HappyWan AZ 视频（MF 渠道·480p/720p/1080p·按次）" },
-    "lec-vp-happywan-4-5-prime": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 6, "1080p": 7.5 }, cn: "HappyWan 4.5 Prime 视频（VP 渠道·按次）" },
-    "lec-haya-happywan-4-5-prime": { kind: "video", base: 4.5, tier: { "480p": 4.5, "720p": 5.25, "1080p": 6 }, cn: "HappyWan 4.5 Prime 视频（HAYA 渠道·480p/720p/1080p·按次）" },
+    // HappyWan 特价（SG 渠道，严格按上游 2.5 / 3 / 4 × 1.5 = 3.75 / 4.5 / 6 元/条）
+    "lec-sg-happywan-sale": { kind: "video", base: 3.75, tier: { "480p": 3.75, "720p": 4.5, "1080p": 6 }, cn: "HappyWan 特价（SG）" },
     "hx-seedance-2-6-cl": { kind: "video", base: 0, cn: "Seedance 2.6 冲量版 视频（慧心渠道·720P·按次·30秒内）" },
     // 火山视频超分四货号（严格按 api.lecapi.net 上游 ×1.5 精确核对，元/秒）
     "lec-mf-ups-f30": { kind: "video", base: 0.0156, tier: { "1080p": 0.0156, "2k": 0.0312, "4k": 0.06225 }, cn: "视频超分·极速 30帧（MF 渠道·1080p/2K/4K·按秒）" },
@@ -197,27 +170,13 @@ routerAdd("GET", "/v1/models", function (e) {
       "lec-am-minimax-h3-official": "video-multimodal",
       "lec-ld-qn-2-5": "video-multimodal",
       "lec-ty-wan-3-0-w-1055": "video-multimodal",
-      "lec-mvd-happywan": "video-multimodal",
       "lec-mf-magi-2": "video-multimodal",
       "lec-vg-seedance-2-0-fast-cc": "video-multimodal",
       "lec-am-seedance-2-0-fast-dola": "video-multimodal",
       "lec-md-seedance-2-0-900-720p": "video-multimodal",
       "lec-sd20-fast": "video-multimodal",
-      "gv-happywan-720": "video-multimodal",
-      "gv-happywan-480": "video-multimodal",
-      "gv-happywan-n720": "video-multimodal",
-      "gv-happywan-10": "video-multimodal",
       "gv-gptimage26": "image-any",
-      "hy-happywan-n720": "video-multimodal",
-      "fc-happywan-480": "video-multimodal",
-      "fc-happywan-720": "video-multimodal",
-      "lec-ap-happywan": "video-multimodal",
-      "lec-59-happywan-m2": "video-multimodal",
-      "lec-mw-happywan": "video-multimodal",
-      "lec-am-happywan-hh": "video-multimodal",
-      "lec-mf-happywan": "video-multimodal",
-      "lec-vp-happywan-4-5-prime": "video-multimodal",
-      "lec-haya-happywan-4-5-prime": "video-multimodal",
+      "lec-sg-happywan-sale": "video-multimodal",
       "hx-seedance-2-6-cl": "video-multimodal",
       "lec-mf-ups-f30": "video-multimodal",
       "lec-mf-ups-f60": "video-multimodal",
@@ -757,30 +716,13 @@ var makeGen = function () {
       "lec-am-minimax-h3-official": { kind: "video", base: 2.25 },
       "lec-ld-qn-2-5": { kind: "video", base: 5.25 },
       "lec-ty-wan-3-0-w-1055": { kind: "video", base: 4.5 },
-      "lec-mvd-happywan": { kind: "video", base: 5.25 },
       "lec-mf-magi-2": { kind: "video", base: 5.25 },
       "lec-vg-seedance-2-0-fast-cc": { kind: "video", base: 1.95 },
       "lec-am-seedance-2-0-fast-dola": { kind: "video", base: 1.95 },
       "lec-md-seedance-2-0-900-720p": { kind: "video", base: 1.35 },
       "lec-sd20-fast": { kind: "video", base: 1.5 },
-      // genvi（第三视频站点）：与列表目录同步登记，缺此条下单会误报「未知模型」（2026年12月补漏）。
-      "gv-happywan-720": { kind: "video", base: 5 },
-      "gv-happywan-480": { kind: "video", base: 5 },
-      "gv-happywan-n720": { kind: "video", base: 9 },
-      "gv-happywan-10": { kind: "video", base: 4 },
       "gv-gptimage26": { kind: "image", base: 0 },
-      "hy-happywan-480": { kind: "video", base: 0 },
-      "hy-happywan-720": { kind: "video", base: 0 },
-      "hy-happywan-n720": { kind: "video", base: 0 },
-      "fc-happywan-480": { kind: "video", base: 0 },
-      "fc-happywan-720": { kind: "video", base: 0 },
-      "lec-ap-happywan": { kind: "video", base: 3.75 },
-      "lec-59-happywan-m2": { kind: "video", base: 4.5 },
-      "lec-mw-happywan": { kind: "video", base: 3.3 },
-      "lec-am-happywan-hh": { kind: "video", base: 4.5 },
-      "lec-mf-happywan": { kind: "video", base: 5.7 },
-      "lec-vp-happywan-4-5-prime": { kind: "video", base: 4.5 },
-      "lec-haya-happywan-4-5-prime": { kind: "video", base: 4.5 },
+      "lec-sg-happywan-sale": { kind: "video", base: 3.75 },
       // 慧心（第六视频站点）：与列表目录同步登记，缺此条下单会误报「未知模型」。
       "hx-seedance-2-6-cl": { kind: "video", base: 0 },
       "lec-mf-ups-f30": { kind: "video", base: 0.0156 },
@@ -875,60 +817,13 @@ var makeGen = function () {
         "lec-am-minimax-h3-official": { up: "lec-am-minimax-h3-official", nova: true, lec: true, out: "video", unit: "call", rate: 1.5, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["768p","1440p"], resDef: "768p", dures: [5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxVid: 3, maxAud: 3, maxRefTotal: 15, maxPrompt: 5000, sellByRes: { "768p": 2.25, "1440p": 2.25 } },
         "lec-ld-qn-2-5": { up: "lec-ld-qn-2-5", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 3.5, ratio: ["16:9","9:16","1:1","4:3","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 10, maxAud: 5, noRefV: true, maxPrompt: 15000, sellByRes: { "720p": 5.25 } },
         "lec-ty-wan-3-0-w-1055": { up: "lec-ty-wan-3-0-w-1055", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], modes: ["reference"], maxImg: 10, maxVid: 5, maxAud: 5, maxRefTotal: 20, maxPrompt: 10000, sellByRes: { "480p": 4.5, "720p": 4.5, "1080p": 6 } },
-        "lec-mvd-happywan": { up: "lec-mvd-happywan-prime", nova: true, lec: true, out: "video", unit: "call", rate: 4.0, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 20000, sellByRes: { "480p": 5.25, "720p": 6, "1080p": 8.4 } },
         "lec-mf-magi-2": { up: "lec-mvd-magi-2", nova: true, lec: true, out: "video", unit: "call", rate: 3.5, ratio: ["21:9","16:9","4:3","1:1","3:4","9:16"], ratioDef: "21:9", res: ["1080p"], resDef: "1080p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25], modes: ["reference"], maxImg: 10, maxAud: 5, maxVid: 5, refNeedImg: true, maxRefTotal: 50, sellByRes: { "1080p": 5.25 } },
         "lec-vg-seedance-2-0-fast-cc": { up: "lec-vg-seedance-2-0-fast-cc", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.3, ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, sellByRes: { "720p": 1.95 } },
         "lec-am-seedance-2-0-fast-dola": { up: "lec-am-seedance-2-0-fast-dola", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 1.3, ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15], modes: ["reference"], maxImg: 9, maxAud: 3, noRefV: true, sellByRes: { "720p": 1.95 } },
         "lec-md-seedance-2-0-900-720p": { up: "lec-md-qn-2-0-900-720p", nova: true, lec: true, noRes: true, out: "video", unit: "call", rate: 0.9, ratio: ["16:9","9:16","1:1","4:3","3:4"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,10,15], modes: ["reference"], maxImg: 9, noRefV: true, noAud: true, sellByRes: { "720p": 1.35 } },
-        // ===== genvi（AI工作台）第三视频站点（2026年12月接入，站点共享密钥 GENVI_VIDEO_KEY）=====
-        // gv:true 走该站自有异步协议：提交 POST {base}/videos/submit（体 {model,prompt,params:{duration,sd:{resolution,ratio,images,audios}}}）
-        // 返回 {id,status:running}；查询 GET {base}/videos/tasks/{id}，状态 done=成功、url=成片直链。
-        // 上游按该站点数计费（本货号 300 点/次），点价站点未公布——rate 按 100点=1元 通用口径折 3 元/次，仅记账口径，不参与会员扣费。
-        // 规格照该站模型卡（站长二次确认）：SD-2.5 架构固定 720p、5~45 秒整数、画幅 16:9/9:16/1:1（站内默认 16:9）、
-        // 最多 50 图 + 10 音频、无参考视频（noRefV 站内丢弃）；首尾帧字段本渠道不单独透传，素材统一走 reference 图组口径。
-        // 售价站长拍板沿用站内 HappyWan 现价 5 元/次（一口价内置表锁定，管理员「模型定价」可覆盖）。
-        "gv-happywan-720": { up: "47-Happywan-超720-300积分", nova: true, gv: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxAud: 10, noRefV: true, sellByRes: { "720p": 5 } },
-        // genvi 其余三款 Happywan（2026年12月站长加接）：口径同超720（按次一口价、rate 为 100点=1元 记账口径不参与扣费）。
-        // 480p：5~45 秒，300 点/次；原生720p：5~45 秒，520 点/次（文档头图误写 300 以模型名 520 为准）。
-        "gv-happywan-480": { up: "47-Happywan-480p-300积分", nova: true, gv: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1"], ratioDef: "16:9", res: ["480p"], resDef: "480p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxAud: 10, noRefV: true, sellByRes: { "480p": 5 } },
-        "gv-happywan-n720": { up: "47-Happywan-原生720p-520积分", nova: true, gv: true, out: "video", unit: "call", rate: 5.2, ratio: ["16:9","9:16","1:1"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxAud: 10, noRefV: true, sellByRes: { "720p": 9 } },
-        // 1.0：固定 720p、最长 20 秒；该参数结构不同款——duration 必须嵌在 params.sd 内（gvDurSd 标记），
-        // 在售清单名 Happywan-720-260积分（文档页另印 20s-130积分 旧名，以清单为准）。
-        "gv-happywan-10": { up: "Happywan-720-260积分", nova: true, gv: true, gvDurSd: true, out: "video", unit: "call", rate: 2.6, ratio: ["16:9","9:16","1:1"], ratioDef: "16:9", res: ["720p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], modes: ["reference"], maxImg: 50, maxAud: 10, noRefV: true, sellByRes: { "720p": 4 } },
-        // genvi 生图（2026年12月站长加接）：gpt-image-2.6 走该站与视频同款的 /videos/submit 通道（params.sd 形态、无时长参数）。
-        // 该站点无公开接口文档——比例/清晰度取值照站内生图家族惯例猜接（比例五档、清晰度 1K/2K），若上游报参数错按报错实词改表即可；
-        // rate 0 = 上游积分价站外不可得（记账口径留空），needFixed 强制站长在「模型定价」设好每张一口价后才放行，防止漏定价零扣费。
         "gv-gptimage26": { up: "gpt-image-2.6", nova: true, gv: true, out: "image", unit: "call", rate: 0, ratio: ["1:1","16:9","9:16","4:3","3:4"], ratioDef: "1:1", res: ["1K","2K"], resDef: "1K", maxImg: 16, needFixed: true },
-        // ===== HY（幻境工厂）第四视频站点（2026年12月站长接入，站点共享密钥 HY_VIDEO_KEY）=====
-        // hy:true 走该站自有异步协议：提交 POST {base}/v1/video/generations
-        // （体 {model,prompt,duration(字符串秒),aspect_ratio,resolution,reference_images/audios/videos:[{url}]}，
-        // 提示词需显式 @imageN/@audioN 编号引用——网关按素材顺序自动补挂在提示词尾部，会员侧无感知）；
-        // 轮询 GET {base}/v1/video/generations/{id}，成功态 SUCCESS、成片 data.result_url、失败 FAILURE(data.fail_reason)。
-        // 两款 HappyWan 均 5~45 秒、50 图 + 10 音、不支持视频参考（noRefV 站内丢弃）；画幅卡未列，照站内 HappyWan 惯例六档。
-        // 上游单价站长给定 3.5 元/条（rate），售价未定（base 0 + needFixed 守卫）。
-        "hy-happywan-480": { up: "Happywan-480-3.5", hy: true, nova: true, out: "video", unit: "call", rate: 3.5, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", hyRes: "480P", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], maxImg: 50, maxAud: 10, noRefV: true, needFixed: true },
-        "hy-happywan-720": { up: "Happywan-chao720-3.5", hy: true, nova: true, out: "video", unit: "call", rate: 3.5, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", hyRes: "720P", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], maxImg: 50, maxAud: 10, noRefV: true, needFixed: true },
-        // HY 原生 720p（2026年12月站长加接）：按次 4 元（rate），售价成本×2 一口价 8 元每条（needFixed 未定价拒单）；
-        // 上游货号取公开定价表 4 元档 Happywan-4.0——全表 4 元档仅此一号，带 720 分辨率标的均为其他价位档。
-        // 素材上限 50 图 + 10 音（模型卡口径）、无视频参考（noRefV）；5~45 秒、画幅照同渠道六档。
-        "hy-happywan-n720": { up: "Happywan-4.0", hy: true, nova: true, out: "video", unit: "call", rate: 4, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", hyRes: "720P", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], maxImg: 50, maxAud: 10, noRefV: true, needFixed: true },
-        // ===== A创作（fanai.ljvideo.cn）第五视频站点（2026年12月站长接入，站点共享密钥 FC_VIDEO_KEY + 内置公用钥匙）=====
-        // fc:true 走该站自有异步协议：提交 POST {base}/videos/generations（请求头 X-API-Key + Idempotency-Key；
-        // 体 {model,variant,resolution(VIDEO_前缀),prompt,aspect_ratio,duration(数字秒),media:[{role,type,url}]}，
-        // 素材必须是公网直链——role 枚举 reference_image/reference_audio（本站 Base64 转存段已统一成直链）；
-        // 轮询 GET {base}/videos/generations/{id}（信封 {code,message,data}，状态与成片字段做防御性解析）。
-        // 报价接口实测：480P 3.5 积分/次、720P 5 积分/次（rate 为上游积分口径）；两款均 5~45 秒、
-        // 50 图 + 10 音、不支持视频参考（noRefV 站内丢弃）与首尾帧（上游拒绝）；画幅按模型卡六档。
-        // 售价未定（base 0 + needFixed 守卫，站长在「模型定价」设好一口价后才放行）。
-        "fc-happywan-480": { up: "model-391156574416556714", fc: true, nova: true, out: "video", unit: "call", rate: 3.5, fcVar: "480P", ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], maxImg: 50, maxAud: 10, noRefV: true, needFixed: true },
-        "fc-happywan-720": { up: "model-391156574416556714", fc: true, nova: true, out: "video", unit: "call", rate: 5, fcVar: "720P", ratio: ["16:9","9:16","21:9","4:3","1:1","3:4"], ratioDef: "16:9", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], maxImg: 50, maxAud: 10, noRefV: true, needFixed: true },
-        "lec-ap-happywan": { up: "lec-ap-happywan", nova: true, lec: true, out: "video", unit: "call", rate: 2.5, ratio: ["auto","16:9","9:16","4:3","3:4","1:1","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, sellByRes: { "480p": 3.75, "720p": 6, "1080p": 11.55 } },
-        "lec-59-happywan-m2": { up: "lec-59-happywan-m2", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["adaptive","21:9","16:9","4:3","1:1","3:4","9:16"], ratioDef: "16:9", res: ["480p","720p"], resDef: "720p", dures: [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], duresByRes: { "480p": [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], "720p": [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40] }, modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxPrompt: 18000, sellByRes: { "480p": 4.5, "720p": 5.25 } },
-        "lec-mw-happywan": { up: "lec-mw-happywan", nova: true, lec: true, out: "video", unit: "call", rate: 2.2, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9"], ratioDef: "16:9", res: ["480p","720p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40], duresByRes: { "480p": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40], "720p": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20] }, modes: ["reference"], maxImg: 50, maxRefTotal: 50, noRefV: true, noAud: true, maxPrompt: 20000, sellByRes: { "480p": 3.3, "720p": 3.3 } },
-        "lec-am-happywan-hh": { up: "lec-am-happywan-hh", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","3:4","4:3","1:1","21:9"], ratioDef: "16:9", res: ["480p","720p"], resDef: "480p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 15000, sellByRes: { "480p": 4.5, "720p": 8.25 }, sellByResWithVidRef: { "480p": 9, "720p": 13.5 } },
-        "lec-mf-happywan": { up: "lec-mf-happywan-az", nova: true, lec: true, out: "video", unit: "call", rate: 3.8, ratio: ["16:9","9:16","4:3","3:4","1:1","21:9"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 50, maxPrompt: 10000, sellByRes: { "480p": 5.7, "720p": 6.75, "1080p": 9.75 } },
-        "lec-vp-happywan-4-5-prime": { up: "lec-vp-happywan-4-5-prime", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9","auto"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, sellByRes: { "480p": 4.5, "720p": 6, "1080p": 7.5 } },
-        "lec-haya-happywan-4-5-prime": { up: "lec-haya-happywan-4-5-prime", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1","21:9","4:3","3:4","adaptive"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 25000, sellByRes: { "480p": 4.5, "720p": 5.25, "1080p": 6 } },
+        // HappyWan 特价（SG 渠道）：480p ¥2.5 / 720p ¥3 / 1080p ¥4 × 1.5 = ¥3.75 / ¥4.50 / ¥6.00，4-45s，提示词上限 45000，50图/10视频/10音频（合计 ≤70）
+        "lec-sg-happywan-sale": { up: "lec-sg-happywan-sale", nova: true, lec: true, out: "video", unit: "call", rate: 3, ratio: ["16:9","9:16","1:1","4:3","3:4","21:9","auto"], ratioDef: "16:9", res: ["480p","720p","1080p"], resDef: "720p", dures: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45], dDef: 5, modes: ["reference"], maxImg: 50, maxVid: 10, maxAud: 10, maxRefTotal: 70, maxPrompt: 45000, sellByRes: { "480p": 3.75, "720p": 4.5, "1080p": 6 } },
         // ===== 慧心（ailingg.store）第六视频站点（2026年12月20日站长接入，站点共享密钥 HX_VIDEO_KEY + 内置公用钥匙）=====
         // hx:true 走该站自有异步协议：提交 POST {base}/video/generations（Bearer 慧心钥匙；
         // 体 {model_id,prompt,size,seconds(整数秒),resolution,count:1,reference_images/audios/videos:[公网直链字符串数组]}，
