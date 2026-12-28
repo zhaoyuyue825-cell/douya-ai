@@ -39,15 +39,18 @@ RUN set -eu; \
 COPY --from=builder /build/dist /workspace/app/dist
 COPY pb_hooks /workspace/pocketbase-bin/pb_hooks
 
-# Nginx config & entrypoint
-RUN rm -f /etc/nginx/http.d/default.conf
-COPY deploy/nginx.conf /etc/nginx/http.d/douya.conf
+# Nginx config & entrypoint (non-root friendly for Hugging Face Spaces UID 1000)
+COPY deploy/nginx.conf /etc/nginx/nginx.conf
 COPY deploy/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh && chmod +x /usr/local/bin/docker-entrypoint.sh
+RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \
+    && chmod +x /usr/local/bin/docker-entrypoint.sh \
+    && adduser -D -u 1000 appuser \
+    && chown -R 1000:1000 /workspace /var/lib/nginx /var/log/nginx
 
 ENV TZ=Asia/Shanghai \
     VIBEX_APP_ID=app-97b9c39d5cc44f92868206b9027e648c
 
+USER 1000
 EXPOSE 8080
 VOLUME ["/workspace/pocketbase-bin/pb_data"]
 
