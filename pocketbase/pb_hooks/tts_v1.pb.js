@@ -206,7 +206,7 @@ function makeDouyaTts() {
       var base = String(readSetting("SELF_HOST_BASE_URL") || "").trim();
       while (base.length > 1 && base.substring(base.length - 1) === "/")
         base = base.substring(0, base.length - 1);
-      base = base || "https://douyaai.apps.vibex.cn/__pb";
+      base = base || "https://huanyingai.cn/__pb";
       if (!base || !fname) {
         try {
           $app.delete(rec);

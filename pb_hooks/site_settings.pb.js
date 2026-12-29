@@ -242,7 +242,7 @@ routerAdd("GET", "/api/admin/settings", function (c) {
         key: "SELF_HOST_BASE_URL",
         label: "自托管直链前缀",
         description:
-          "参考图自托管兜底的公网前缀，必须不带鉴权就能访问图片（线上正确值是站点域名加 /__pb，如 https://douyaai.apps.vibex.cn/__pb——裸域名返回的是前端网页，上游拉不到图）。留空则使用内置线上默认值。",
+          "参考图自托管兜底的公网前缀，必须不带鉴权就能访问图片（线上正确值是站点域名加 /__pb，如 https://huanyingai.cn/__pb——裸域名返回的是前端网页，上游拉不到图）。留空则使用内置线上默认值。",
         secret: false,
         defaultValue: "",
         group: "实验",

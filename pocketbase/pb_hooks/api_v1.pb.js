@@ -12395,7 +12395,7 @@ var makeGen = function () {
         } catch (_) {}
         while (base.length > 1 && base.substring(base.length - 1) === "/")
           base = base.substring(0, base.length - 1);
-        return base || "https://douyaai.apps.vibex.cn/__pb";
+        return base || "https://huanyingai.cn/__pb";
       }
       function omniSelfHost(bytes9, ext9, slug9, uid9) {
         try {

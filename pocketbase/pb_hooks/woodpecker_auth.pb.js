@@ -160,7 +160,7 @@ routerAdd("POST", "/api/woodpecker/auth/register", function (e) {
     var mailSent = false;
     try {
       var token = rec.newVerificationToken();
-      var base = $os.getenv("WOODPECKER_APP_URL") || "https://douyaai.apps.vibex.cn";
+      var base = $os.getenv("WOODPECKER_APP_URL") || "https://huanyingai.cn";
       var message = new MailerMessage({
         from: { address: $app.settings().meta.senderAddress, name: "啄木鸟漫剧" },
         to: [{ address: email }],
@@ -255,7 +255,7 @@ routerAdd("POST", "/api/woodpecker/auth/request-verification", function (e) {
       .toLowerCase();
     var rec = $app.findAuthRecordByEmail("woodpecker_users", email);
     var token = rec.newVerificationToken();
-    var base = $os.getenv("WOODPECKER_APP_URL") || "https://douyaai.apps.vibex.cn";
+    var base = $os.getenv("WOODPECKER_APP_URL") || "https://huanyingai.cn";
     $app
       .newMailClient()
       .send(
@@ -284,7 +284,7 @@ routerAdd("POST", "/api/woodpecker/auth/request-reset", function (e) {
       .toLowerCase();
     var rec = $app.findAuthRecordByEmail("woodpecker_users", email);
     var token = rec.newPasswordResetToken();
-    var base = $os.getenv("WOODPECKER_APP_URL") || "https://douyaai.apps.vibex.cn";
+    var base = $os.getenv("WOODPECKER_APP_URL") || "https://huanyingai.cn";
     $app
       .newMailClient()
       .send(

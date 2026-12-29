@@ -192,7 +192,7 @@ routerAdd("POST", "/api/admin/woodpecker/reset", function (e) {
       var mailSent = false;
       try {
         var token = target.newPasswordResetToken();
-        var base = $os.getenv("WOODPECKER_APP_URL") || "https://douyaai.apps.vibex.cn";
+        var base = $os.getenv("WOODPECKER_APP_URL") || "https://huanyingai.cn";
         $app.newMailClient().send(
           new MailerMessage({
             from: { address: $app.settings().meta.senderAddress, name: "啄木鸟漫剧" },
