@@ -31,6 +31,28 @@ onBootstrap(function (e) {
         indexes: ["CREATE UNIQUE INDEX idx_site_settings_key ON site_settings (key)"],
       });
       $app.save(col);
+      col = $app.findCollectionByNameOrId("site_settings");
+    }
+    // 启动时从私密环境变量自动注入站点公用密钥（不把密钥硬编码进公开源码，重启不丢失）
+    var __envSyncKeys = ["LEC_VIDEO_KEY", "LEC_CHAT_KEY", "OMNI_VIDEO_KEY"];
+    for (var __si = 0; __si < __envSyncKeys.length; __si++) {
+      var __sk = __envSyncKeys[__si];
+      var __sv = "";
+      try { __sv = String($os.getenv(__sk) || "").trim(); } catch (_) { __sv = ""; }
+      if (!__sv) continue;
+      try {
+        var __srec = null;
+        try { __srec = $app.findFirstRecordByData("site_settings", "key", __sk); } catch (_) { __srec = null; }
+        if (!__srec) {
+          __srec = new Record(col);
+          __srec.set("key", __sk);
+          __srec.set("value", __sv);
+          $app.save(__srec);
+        } else if (!String(__srec.get("value") || "").trim()) {
+          __srec.set("value", __sv);
+          $app.save(__srec);
+        }
+      } catch (_) {}
     }
   } catch (err) {
     try {

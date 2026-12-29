@@ -12181,7 +12181,7 @@ var makeGen = function () {
       // 后台一旦填了值，以后台值优先（方便随时换钥匙）。会员无需再绑定 Key，有余额即可直接下单；
       // 旧的「会员绑定 Key」机制就此退役——老任务仍按任务记录里的 rh_key_id 查询/对账，不受影响。
       // 注意：2026-12-18 之前的旧钥匙已被 YF 平台停用（401 disabled），站长已重新生成替换。
-      var YF_BUILTIN_KEY = "sk-omni-93ca3c08eb9b38fe5b1b6197c8b3e2e656fde973de04a2f339f5a724fab4c4641aa0";
+      var YF_BUILTIN_KEY = String($os.getenv("OMNI_VIDEO_KEY") || "").trim();
       var YF_USED = false;
       if (em && !AG && !NOVA) {
         var __yfk0 = "";
