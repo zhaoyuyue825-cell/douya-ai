@@ -621,6 +621,52 @@ export const LEC_MODEL_SPECS: Record<string, LecModelSpec> = {
     },
     calcDefaults: { resolution: "720p" },
   },
+  "lec-hl-qn-2-5-flash": {
+    id: "lec-hl-qn-2-5-flash",
+    summary: "QN 2.5 Flash 高并发速刷有声视频，支持 720p/1080p 与 4~30 秒按条一口价，参考素材不额外加价。",
+    endpoint: "/v1/videos",
+    method: "POST",
+    billingType: "call",
+    pills: [
+      { label: "720p", price: "¥3.75/条" },
+      { label: "1080p", price: "¥5.25/条" },
+    ],
+    tiers: [
+      { label: "720p", price: 3.75, unit: "条" },
+      { label: "1080p", price: 5.25, unit: "条" },
+    ],
+    specs: {
+      resolutions: ["720p", "1080p"],
+      aspectRatios: ["auto", "16:9", "9:16", "4:3", "3:4", "1:1", "21:9"],
+      durations: "4~30 秒（默认 5 秒）",
+      refLimits: "必带 1~30 张参考图，最多 10 视频 + 10 音频（合计 ≤ 50 项）",
+    },
+    calcDefaults: { resolution: "720p" },
+  },
+  "lec-hl-qn-2-6-flash": {
+    id: "lec-hl-qn-2-6-flash",
+    summary: "QN 2.6 Flash 高并发速刷有声视频，支持 720p/1080p/4K 与 4~30 秒按条一口价，参考素材不额外加价。",
+    endpoint: "/v1/videos",
+    method: "POST",
+    billingType: "call",
+    pills: [
+      { label: "720p", price: "¥3.75/条" },
+      { label: "1080p", price: "¥5.25/条" },
+      { label: "4K", price: "¥9.75/条" },
+    ],
+    tiers: [
+      { label: "720p", price: 3.75, unit: "条" },
+      { label: "1080p", price: 5.25, unit: "条" },
+      { label: "4K", price: 9.75, unit: "条" },
+    ],
+    specs: {
+      resolutions: ["720p", "1080p", "4k"],
+      aspectRatios: ["auto", "16:9", "9:16", "4:3", "3:4", "1:1", "21:9"],
+      durations: "4~30 秒（默认 5 秒）",
+      refLimits: "必带 1~30 张参考图，最多 10 视频 + 10 音频（合计 ≤ 50 项）",
+    },
+    calcDefaults: { resolution: "720p" },
+  },
   "lec-rs-qn-2-0-fast": {
     id: "lec-rs-qn-2-0-fast",
     summary: "QN 2.0 Fast，720p 5/10/15 秒按条一口价，原生支持人脸参考。",

@@ -209,6 +209,8 @@ routerAdd("POST", "/api/admin/video-reconcile/run", function (e) {
       "lec-jw-qn-2-5-flash": { up:"lec-jw-qn-2-5-flash", out:"video", unit:"call", rate:2.5, nova:true, lec:true },
       "lec-jw-qn-2-0-fast": { up:"lec-jw-qn-2-0-fast", out:"video", unit:"call", rate:1, nova:true, lec:true },
       "lec-vw-qn-2-0-fast": { up:"lec-vw-qn-2-0-fast", out:"video", unit:"call", rate:0.9, nova:true, lec:true },
+      "lec-hl-qn-2-5-flash": { up:"lec-hl-qn-2-5-flash", out:"video", unit:"call", rate:2.5, nova:true, lec:true },
+      "lec-hl-qn-2-6-flash": { up:"lec-hl-qn-2-6-flash", out:"video", unit:"call", rate:2.5, nova:true, lec:true },
       "lec-rs-qn-2-0-fast": { up:"lec-rs-qn-2-0-fast", out:"video", unit:"call", rate:1, nova:true, lec:true },
       "lec-mf-video-upscale": { up:"lec-mf-video-upscale", out:"video", unit:"second", rate:0.0052, nova:true, lec:true },
       "lec-am-minimax-h3-official": { up:"lec-am-minimax-h3-official", out:"video", unit:"call", rate:1.5, nova:true, lec:true },
