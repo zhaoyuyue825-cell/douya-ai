@@ -137,12 +137,12 @@ function notifySessionChanged() {
   } catch {}
 }
 
-export function setDouyaSession(token: string, user: DouyaUser) {
+export function setDouyaSession(token: string, user: DouyaUser, opts?: { silent?: boolean }) {
   try {
     localStorage.setItem(TOKEN_KEY, token)
     localStorage.setItem(USER_KEY, JSON.stringify(user))
   } catch {}
-  notifySessionChanged()
+  if (!opts?.silent) notifySessionChanged()
 }
 
 export function clearDouyaSession() {
@@ -304,8 +304,8 @@ export async function douyaMe() {
     const data = await readAuthResponse(response, "登录状态校验失败")
     const user = extractUser(data)
     if (!user) return cached
-    // 把后端返回的最新用户信息（含最新余额）写回缓存
-    setDouyaSession(token, user)
+    // 把后端返回的最新用户信息（含最新余额）静默写回缓存，不重复派发事件防止轮询死循环
+    setDouyaSession(token, user, { silent: true })
     return user
   } catch {
     return cached

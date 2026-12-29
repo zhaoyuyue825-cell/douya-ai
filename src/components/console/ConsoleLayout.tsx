@@ -56,14 +56,20 @@ export function ConsoleLayout() {
   useEffect(() => {
     if (!loggedIn) return
     let alive = true
-    const refresh = () => {
+    let lastRefreshAt = 0
+    const refresh = (force = false) => {
+      if (!alive) return
+      if (!force && typeof document !== "undefined" && document.hidden) return
+      const now = Date.now()
+      if (!force && now - lastRefreshAt < 3000) return
+      lastRefreshAt = now
       fetchWallet().then((w) => { if (alive) setBalance(w.balance) }).catch(() => {})
       douyaMe().then((u) => { if (alive && u) setMe(u) }).catch(() => {})
     }
-    refresh()
-    const t = setInterval(refresh, 15000)
-    // 会员开通/激活、充值等操作会派发会话变更事件，收到后立即同步顶部余额与会员等级
-    const onSessionChanged = () => { refresh() }
+    refresh(true)
+    const t = setInterval(() => refresh(false), 30000)
+    // 会员开通/激活、充值等操作会派发会话变更事件，收到后节流刷新余额（绝不触发死循环）
+    const onSessionChanged = () => { refresh(false) }
     window.addEventListener(DOUYA_SESSION_CHANGED, onSessionChanged)
     return () => {
       alive = false

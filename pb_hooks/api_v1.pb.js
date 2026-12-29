@@ -11991,6 +11991,10 @@ var makeGen = function () {
     }
     function omniActualCost(pj0) {
       try {
+        if (pj0.billing && pj0.billing.charged_amount != null) {
+          var cLec = Number(pj0.billing.charged_amount);
+          if (cLec > 0) return Math.round(cLec * 100000) / 100000;
+        }
         if (pj0.billing && pj0.billing.actual_cost_credits != null) {
           var c0 = Number(pj0.billing.actual_cost_credits);
           if (c0 > 0) return Math.round(c0 * 100000) / 100000;
@@ -14844,7 +14848,12 @@ var makeGen = function () {
         return 1; // 2026-10 运营要求：全部模型平价透传（系数=1）
         var s = String(slug || "").toLowerCase();
         if (/^erchun-/.test(s)) return 1;
-        if (OMNI_META[s]) return 1 / 0.9;
+        if (OMNI_META[s]) {
+          // sellByRes / sellByUpscale 已严格按上游标价 ×1.5 录入，不再额外乘加价倍数；
+          // 未配分档表的原生 OMNI 模型按上游价 ×1.5 计算。
+          if (OMNI_META[s].sellByRes || OMNI_META[s].sellByUpscale) return 1;
+          return 1.5;
+        }
         if (s.indexOf("xai-grok-imagine") >= 0 && s.indexOf("v1-5") >= 0) return 1.5;
         // 全能图片 G-2.5 高质量/极速低价版：统一定价为成本价 1.5 倍
         if (s.indexOf("gpt-image-2-5") >= 0) return 1.5;
@@ -14864,12 +14873,13 @@ var makeGen = function () {
           // 预扣与结算同表锁定一口价（upstreamCostReal 恒 false），与目录 tier 展示同口径。
           // 档位查不到（如缺省未传）按 resDef 档，保证「扣费档位 = 提交档位」。
           if (em.sellByRes && typeof em.sellByRes === "object") {
-            var __srRes = String(b.resolution == null ? "" : b.resolution).toLowerCase() || String(em.resDef || "").toLowerCase();
+            var __srRes = String(b.resolution || b.target_resolution || "").trim().toLowerCase() || String(em.resDef || "").toLowerCase();
             var __srP = 0;
             // 1) 视频超分 60 档全规格矩阵：tier:resolution:fps（元/秒，严格按上游 ×1.5）
             if (em.sellByUpscale && typeof em.sellByUpscale === "object") {
-              var __uTier = String(b.tier || em.tierDef || "fast").toLowerCase();
-              var __uFps = String(b.fps || em.fpsDef || "30");
+              var __uTier = String(b.tier || b.mode || em.tierDef || "fast").trim().toLowerCase();
+              var __uFpsRaw = String(b.fps || b.target_fps || b.frame_rate || em.fpsDef || "30");
+              var __uFps = __uFpsRaw.replace(/[^0-9]/g, "") || String(em.fpsDef || "30");
               __srP = Number(em.sellByUpscale[__uTier + ":" + __srRes + ":" + __uFps]) || 0;
             }
             // 2) 含参考视频加价表（如 lec-am-happywan-hh：480p 4.5->9.0 / 720p 8.25->13.5）
@@ -15008,8 +15018,8 @@ var makeGen = function () {
       ) {
         minCost = Math.round(PREAUTH_FLAT[modelSlug] * discount * 100) / 100;
       } else {
-        // 管理员设了按次一口价时走这里：unitSell 直接返回 sell_price，预扣=结算，不多冻
-        minCost = Math.round(unitSell(modelSlug, cfg, body) * discount * 100) / 100;
+        // 管理员设了按次一口价时走这里：unitSell 直接返回 sell_price，预扣=结算，不多冻（精确到 4 位小数）
+        minCost = Math.round(unitSell(modelSlug, cfg, body) * discount * 10000) / 10000;
       }
       // 视频预扣封顶（站长策略 2026-11）：rate 为预估价、结算按上游实价多退少补的渠道，
       // 只按预估价预扣时，用户批量提交会把钱包扣到 0，结算补差扣不出、站点垫付差额。
@@ -16030,18 +16040,15 @@ var makeGen = function () {
         __poCfg.mode === "fixed"
       );
       // 基准价仍取平台价目（unitSell：分档价目 > 管理员一口价 > 覆盖价 > 基准×加价）。
-      finalCost = Math.round(unitSell(modelSlug, cfg, body) * discount * 100) / 100;
-      // 2026-11-25 站长拍板新规：最终收费以平台价 P 为基准——
-      // 上游实付 U > P 时按 1.5×U 收（补扣，写明原因）；P > 2×U 时只收 2×U
-      // （差额退，原因「平台优惠活动退费」）；U 未回传则不动账。
-      var __u0 = Math.round((Number(result.upstreamCost) || 0) * 1000) / 1000;
+      finalCost = Math.round(unitSell(modelSlug, cfg, body) * discount * 10000) / 10000;
+      // 严格按上游实付 ×1.5 精准结算（精确到 4 位小数，多退少补）；上游未回传实付则沿用规格表 1.5× 价格。
+      var __u0 = Number(result.upstreamCost) || 0;
       if (__u0 > 0) {
-        if (__u0 > finalCost) finalCost = Math.round(__u0 * 150) / 100;
-        else if (finalCost > __u0 * 2) finalCost = Math.round(__u0 * 200) / 100;
+        finalCost = Math.round(__u0 * 1.5 * discount * 10000) / 10000;
       }
-      var diff = Math.round((finalCost - minCost) * 100) / 100;
-      if (diff > 0.0001) settle(-diff, "上游实际费用高于平台价，结算补差");
-      else if (diff < -0.0001) settle(-diff, "平台优惠活动退费");
+      var diff = Math.round((finalCost - minCost) * 10000) / 10000;
+      if (diff > 0.00005) settle(-diff, "按上游实际费用 ×1.5 结算补差");
+      else if (diff < -0.00005) settle(-diff, "按上游实际费用 ×1.5 结算退差");
       // 预扣流水保持原金额，补差由独立流水记录，避免累计消费重复计算。
       try {
         if (txn) {
@@ -20154,10 +20161,9 @@ routerAdd("POST", "/v1/messages", function (ev) {
           if (__msgImgFixed > 0) {
             finalCost = Math.round(__msgImgFixed * discount * 100) / 100;
           }
-          var __uMsgR = Math.round(__uMsg * 1000) / 1000;
+          var __uMsgR = Number(__uMsg) || 0;
           if (__uMsgR > 0) {
-            if (__uMsgR > finalCost) finalCost = Math.round(__uMsgR * 150) / 100;
-            else if (finalCost > __uMsgR * 2) finalCost = Math.round(__uMsgR * 200) / 100;
+            finalCost = Math.round(__uMsgR * 1.5 * discount * 10000) / 10000;
           }
           break;
         }

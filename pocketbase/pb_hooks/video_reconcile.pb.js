@@ -515,22 +515,19 @@ routerAdd("POST", "/api/admin/video-reconcile/run", function (e) {
         } catch (_) {
           __itF = -1;
         }
-        // 2026-11-25 站长拍板新规：以平台标价（下单锁定的预扣价 minCost）为基准 P，
-        // 上游实付 U > P → 总收费 = 1.5×U（补扣，流水写明原因）；
-        // P > 2×U → 只收 2×U（差额退，原因「平台优惠活动退费」）；U 未回传不动账。
+        // 严格按上游实付 ×1.5 结算（精确到 4 位小数，多退少补）；U 未回传则按提交预扣价不动账。
         var finalCost = minCost;
-        var __u0Omni = Math.round((Number(upCost) || 0) * 1000) / 1000;
+        var __u0Omni = Number(upCost) || 0;
         if (__u0Omni > 0) {
-          if (__u0Omni > minCost) finalCost = Math.round(__u0Omni * 150) / 100;
-          else if (minCost > __u0Omni * 2) finalCost = Math.round(__u0Omni * 200) / 100;
+          finalCost = Math.round(__u0Omni * 1.5 * 10000) / 10000;
         }
-        var diff = Math.round((finalCost - minCost) * 100) / 100;
+        var diff = Math.round((finalCost - minCost) * 10000) / 10000;
         // 钱包结算差价（双向：diff>0 补扣，diff<0 退费）
         try {
-          if (Math.abs(diff) > 0.0001) {
+          if (Math.abs(diff) > 0.00005) {
             var wu = ensureUser(uid);
             if (wu) {
-              wu.set("balance", Math.round((Number(wu.get("balance")) - diff) * 100) / 100);
+              wu.set("balance", Math.round((Number(wu.get("balance")) - diff) * 10000) / 10000);
               $app.save(wu);
             }
             var kr = null;
@@ -538,7 +535,7 @@ routerAdd("POST", "/api/admin/video-reconcile/run", function (e) {
             if (kr) {
               kr.set(
                 "used_quota",
-                Math.max(0, Math.round((Number(kr.get("used_quota")) + diff) * 100) / 100),
+                Math.max(0, Math.round((Number(kr.get("used_quota")) + diff) * 10000) / 10000),
               );
               $app.save(kr);
             }
@@ -780,18 +777,31 @@ routerAdd("POST", "/api/admin/video-reconcile/run", function (e) {
       }
       if (stN === "completed") {
         var proxyUrlN = urlsN[0];
-        // 固定一口价：提交预扣即售价（内置表/管理员固定价已在提交时锁定在 min_cost），
-        // 上游轮询响应不回传实付 → 按新规「实付未知不动账」处理，收预扣价；
-        // 管理员事后改价不回溯已提交任务。
-        var finalCostN = minCost;
-        var diffN = 0;
+        // 严格按上游实付 ×1.5 精准结算：若 Lec 上游回传 billing.charged_amount（含视频分辨率/超分档位+帧率+实际秒数/参考视频加价），
+        // 直接按 charged_amount × 1.5 多退少补；未回传则保留提交时按规格表预扣的 1.5× 价格。
+        var __lecUpN = 0;
+        try {
+          if (tjN && tjN.billing && Number(tjN.billing.charged_amount) > 0)
+            __lecUpN = Number(tjN.billing.charged_amount);
+          else if (tjN && tjN.data && tjN.data.billing && Number(tjN.data.billing.charged_amount) > 0)
+            __lecUpN = Number(tjN.data.billing.charged_amount);
+        } catch (_) {}
+        var finalCostN = __lecUpN > 0 ? Math.round(__lecUpN * 1.5 * 10000) / 10000 : minCost;
+        var diffN = Math.round((finalCostN - minCost) * 10000) / 10000;
         try {
           var wuN = ensureUser(uid);
-          if (wuN && diffN !== 0) {
-            wuN.set("balance", Math.round((Number(wuN.get("balance")) - diffN) * 100) / 100);
+          if (wuN && Math.abs(diffN) > 0.00005) {
+            wuN.set("balance", Math.max(0, Math.round((Number(wuN.get("balance")) - diffN) * 10000) / 10000));
             $app.save(wuN);
           }
-          if (Math.abs(diffN) > 0.0001) {
+          if (Math.abs(diffN) > 0.00005) {
+            try {
+              var krN = $app.findRecordById("api_keys", keyId);
+              if (krN) {
+                krN.set("used_quota", Math.max(0, Math.round((Number(krN.get("used_quota")) + diffN) * 10000) / 10000));
+                $app.save(krN);
+              }
+            } catch (_) {}
             var tcolN = $app.findCollectionByNameOrId("transactions");
             var txrN = new Record(tcolN);
             txrN.set("user", uid);
@@ -800,7 +810,7 @@ routerAdd("POST", "/api/admin/video-reconcile/run", function (e) {
             txrN.set("model_slug", modelSlug);
             txrN.set("job_id", tid);
             txrN.set("result_url", proxyUrlN);
-            txrN.set("remark", diffN > 0 ? "视频专属渠道任务超时后补扣差价" : "视频专属渠道任务超时后退差价");
+            txrN.set("remark", diffN > 0 ? "按实际规格/时长结算补差" : "按实际规格/时长结算退差");
             $app.save(txrN);
           }
         } catch (_) {}
@@ -815,7 +825,7 @@ routerAdd("POST", "/api/admin/video-reconcile/run", function (e) {
           lrN.set("cost", finalCostN);
           lrN.set("job_status", "success");
           lrN.set("result_url", proxyUrlN);
-          lrN.set("upstream_cost", Number(emN.rate) || 0);
+          lrN.set("upstream_cost", __lecUpN > 0 ? __lecUpN : (Number(emN.rate) || 0));
           $app.save(lrN);
         } catch (_) {}
         // 成片回填提交时的预扣流水（流水页/账单直接可看成片）
@@ -840,7 +850,7 @@ routerAdd("POST", "/api/admin/video-reconcile/run", function (e) {
         job.set("status", "settled");
         job.set("result_url", proxyUrlN);
         job.set("final_cost", finalCostN);
-        job.set("upstream_cost", Number(emN.rate) || 0);
+        job.set("upstream_cost", __lecUpN > 0 ? __lecUpN : (Number(emN.rate) || 0));
         $app.save(job);
         return "settled";
       }
@@ -1431,16 +1441,13 @@ routerAdd("POST", "/api/admin/video-reconcile/run", function (e) {
             upCost = Number(qj.usage.thirdPartyConsumeMoney);
           else if (qj.usage && Number(qj.usage.consumeMoney) > 0)
             upCost = Number(qj.usage.consumeMoney);
-          // 2026-11-25 站长拍板新规：以平台标价（下单锁定的预扣价 minCost）为基准 P，
-          // 上游实付 U（thirdPartyConsumeMoney/consumeMoney）> P → 总收费 = 1.5×U（补扣）；
-          // P > 2×U → 只收 2×U（差额退，原因「平台优惠活动退费」）；U 未回传不动账。
+          // 严格按上游实付 ×1.5 结算（精确到 4 位小数，多退少补）；U 未回传不动账。
           var finalCost = minCost;
-          var __u0G = Math.round((Number(upCost) || 0) * 1000) / 1000;
+          var __u0G = Number(upCost) || 0;
           if (__u0G > 0) {
-            if (__u0G > minCost) finalCost = Math.round(__u0G * 150) / 100;
-            else if (minCost > __u0G * 2) finalCost = Math.round(__u0G * 200) / 100;
+            finalCost = Math.round(__u0G * 1.5 * 10000) / 10000;
           }
-          var diff = Math.round((finalCost - minCost) * 100) / 100;
+          var diff = Math.round((finalCost - minCost) * 10000) / 10000;
 
           // 新版计费：统一从钱包结算差价（diff>0 补差扣款，diff<0 退差加款），并同步密钥已用量
           try {

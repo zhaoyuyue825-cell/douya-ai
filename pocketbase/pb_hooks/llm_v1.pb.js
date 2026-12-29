@@ -1084,6 +1084,12 @@ function makeDouyaChat() {
             __floor,
             Math.round(tokenCost(cfg, __inTok, __outTok, __crTok) * discount * 10000) / 10000,
           );
+        } else if (data && data.billing && Number(data.billing.charged_amount) > 0) {
+          var __lecBill = Number(data.billing.charged_amount);
+          finalCost = Math.max(
+            0.0001,
+            Math.round(__lecBill * 1.5 * discount * 10000) / 10000,
+          );
         }
       } catch (_) {}
       data.billing = { cost: finalCost, currency: "CNY", held: holdCost };
