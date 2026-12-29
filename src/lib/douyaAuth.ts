@@ -200,17 +200,17 @@ function extractUser(data: AuthResponse): DouyaUser | null {
   }
 }
 
-export type LoginCaptcha = { token: string; svg: string }
+export type LoginCaptcha = { token: string; svg: string; slide_code?: string }
 
-/** 拉取数字图形验证码（登录前置防刷；一次性，5 分钟有效） */
+/** 拉取人机安全验证凭证（登录/注册前置防刷；一次性，5 分钟有效） */
 export async function fetchLoginCaptcha(): Promise<LoginCaptcha> {
   const response = await fetch(authUrl("/api/auth/login-captcha"), {
     headers: mergeGatewayHeaders({ Accept: "application/json" }),
     cache: "no-store",
   })
-  const data = await response.json().catch(() => ({} as { ok?: boolean; token?: string; svg?: string }))
-  if (!response.ok || !data.ok || !data.token || !data.svg) throw new Error("验证码加载失败，请点击图片重试")
-  return { token: String(data.token), svg: String(data.svg) }
+  const data = await response.json().catch(() => ({} as { ok?: boolean; token?: string; svg?: string; slide_code?: string }))
+  if (!response.ok || !data.ok || !data.token) throw new Error("安全验证加载失败，请重试")
+  return { token: String(data.token), svg: String(data.svg || ""), slide_code: data.slide_code ? String(data.slide_code) : undefined }
 }
 
 export async function douyaLogin(account: string, password: string, captcha?: LoginCaptcha & { answer: string }) {

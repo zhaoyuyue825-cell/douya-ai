@@ -11,6 +11,11 @@ mkdir -p "${PB_DATA}" "${LOG_DIR}"
 
 export VIBEX_APP_ID="${VIBEX_APP_ID:-app-97b9c39d5cc44f92868206b9027e648c}"
 
+# Restore SQLite DB from GitHub Private Repo backup before PocketBase starts (prevents data loss on Render Free)
+if [ -f /usr/local/bin/pb_sync.py ]; then
+  python3 /usr/local/bin/pb_sync.py restore || true
+fi
+
 # Optional: auto-create/update PocketBase superuser if env vars are provided
 if [ -n "${PB_ADMIN_EMAIL:-}" ] && [ -n "${PB_ADMIN_PASSWORD:-}" ]; then
   echo "[entrypoint] Ensuring PocketBase superuser: ${PB_ADMIN_EMAIL}"
@@ -52,8 +57,22 @@ if [ -f "${PB_HOOKS}/video_reconcile_svc.py" ]; then
   RECONCILE_PID=$!
 fi
 
+# Start SQLite cloud backup watcher if configured
+SYNC_PID=""
+if [ -f /usr/local/bin/pb_sync.py ] && [ -n "${PB_BACKUP_GITHUB_REPO:-}" ] && [ -n "${PB_BACKUP_GITHUB_TOKEN:-}" ]; then
+  echo "[entrypoint] Starting pb_sync.py watcher..."
+  python3 /usr/local/bin/pb_sync.py watch &
+  SYNC_PID=$!
+fi
+
 cleanup() {
   echo "[entrypoint] Shutting down gracefully..."
+  if [ -n "${SYNC_PID}" ]; then
+    kill "${SYNC_PID}" 2>/dev/null || true
+  fi
+  if [ -f /usr/local/bin/pb_sync.py ]; then
+    python3 /usr/local/bin/pb_sync.py backup || true
+  fi
   if [ -n "${RECONCILE_PID}" ]; then
     kill "${RECONCILE_PID}" 2>/dev/null || true
   fi

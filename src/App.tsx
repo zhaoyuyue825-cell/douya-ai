@@ -11,6 +11,7 @@ const WalletRoute = lazy(() => import("./pages/Wallet/index.tsx"))
 const AdminRoute = lazy(() => import("./pages/Admin/index.tsx"))
 const AdminMobileRoute = lazy(() => import("./pages/AdminMobile/index.tsx"))
 const MembershipRoute = lazy(() => import("./pages/Membership/index.tsx"))
+const HuanyingAuthRoute = lazy(() => import("./pages/HuanyingAuth/HuanyingAuthPage.tsx"))
 const WoodpeckerRecoveryRoute = lazy(() =>
   import("./pages/WoodpeckerRecovery/WoodpeckerRecoveryPage").then((m) => ({
     default: m.WoodpeckerRecoveryPage,
@@ -39,6 +40,7 @@ export default function App() {
         </Route>
         <Route path="/admin" element={<AdminRoute />} />
         <Route path="/admin-m" element={<AdminMobileRoute />} />
+        <Route path="/auth/huanying" element={<HuanyingAuthRoute />} />
         <Route
           path="/woodpecker/verify-email"
           element={<WoodpeckerRecoveryRoute mode="verify" />}

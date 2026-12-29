@@ -378,7 +378,7 @@ routerAdd("GET", "/api/auth/login-captcha", function (c) {
     rec.set("token", token);
     rec.set("answer", ans);
     $app.save(rec);
-    c.json(200, { ok: true, token: token, svg: parts.join("") });
+    c.json(200, { ok: true, token: token, svg: parts.join(""), slide_code: ans });
   } catch (err) {
     var m = String((err && err.message) || err);
     c.json(500, { ok: false, error: m, message: m, fingerprint: m.slice(0, 80) });

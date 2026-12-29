@@ -39,11 +39,12 @@ RUN set -eu; \
 COPY --from=builder /build/dist /workspace/app/dist
 COPY pb_hooks /workspace/pocketbase-bin/pb_hooks
 
-# Nginx config & entrypoint (non-root friendly for Hugging Face Spaces UID 1000)
+# Nginx config, SQLite backup sync & entrypoint (non-root friendly for Hugging Face Spaces UID 1000)
 COPY deploy/nginx.conf /etc/nginx/nginx.conf
+COPY deploy/pb_sync.py /usr/local/bin/pb_sync.py
 COPY deploy/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \
-    && chmod +x /usr/local/bin/docker-entrypoint.sh \
+RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh /usr/local/bin/pb_sync.py \
+    && chmod +x /usr/local/bin/docker-entrypoint.sh /usr/local/bin/pb_sync.py \
     && adduser -D -u 1000 appuser \
     && chown -R 1000:1000 /workspace /var/lib/nginx /var/log/nginx
 
