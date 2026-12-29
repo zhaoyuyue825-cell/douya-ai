@@ -10,9 +10,9 @@ LOG_DIR="/workspace/logs"
 mkdir -p "${PB_DATA}" "${LOG_DIR}"
 
 export VIBEX_APP_ID="${VIBEX_APP_ID:-app-97b9c39d5cc44f92868206b9027e648c}"
-# Keep Go/Goja memory safely inside 512MB Render Free container limit under concurrent requests
-export GOMEMLIMIT="${GOMEMLIMIT:-360MiB}"
-export GOGC="${GOGC:-50}"
+# Keep Go/Goja memory safely inside 512MB Render Free container limit (leave ~250MB headroom for Nginx + Python + OS)
+export GOMEMLIMIT="${GOMEMLIMIT:-260MiB}"
+export GOGC="${GOGC:-40}"
 PB_HOOKS_POOL="${PB_HOOKS_POOL:-4}"
 
 # Restore SQLite DB from GitHub Private Repo backup before PocketBase starts (prevents data loss on Render Free)
