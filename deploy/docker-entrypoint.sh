@@ -10,6 +10,10 @@ LOG_DIR="/workspace/logs"
 mkdir -p "${PB_DATA}" "${LOG_DIR}"
 
 export VIBEX_APP_ID="${VIBEX_APP_ID:-app-97b9c39d5cc44f92868206b9027e648c}"
+# Keep Go/Goja memory safely inside 512MB Render Free container limit under concurrent requests
+export GOMEMLIMIT="${GOMEMLIMIT:-360MiB}"
+export GOGC="${GOGC:-50}"
+PB_HOOKS_POOL="${PB_HOOKS_POOL:-4}"
 
 # Restore SQLite DB from GitHub Private Repo backup before PocketBase starts (prevents data loss on Render Free)
 if [ -f /usr/local/bin/pb_sync.py ]; then
@@ -22,11 +26,12 @@ if [ -n "${PB_ADMIN_EMAIL:-}" ] && [ -n "${PB_ADMIN_PASSWORD:-}" ]; then
   "${PB_BIN}" superuser upsert "${PB_ADMIN_EMAIL}" "${PB_ADMIN_PASSWORD}" --dir="${PB_DATA}" || true
 fi
 
-echo "[entrypoint] Starting PocketBase on 127.0.0.1:7000..."
+echo "[entrypoint] Starting PocketBase on 127.0.0.1:7000 (hooksPool=${PB_HOOKS_POOL}, GOMEMLIMIT=${GOMEMLIMIT})..."
 "${PB_BIN}" serve \
   --http=127.0.0.1:7000 \
   --dir="${PB_DATA}" \
-  --hooksDir="${PB_HOOKS}" &
+  --hooksDir="${PB_HOOKS}" \
+  --hooksPool="${PB_HOOKS_POOL}" &
 PB_PID=$!
 
 # Wait for PocketBase to become healthy
