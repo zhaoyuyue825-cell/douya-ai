@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { SlideCaptcha } from "@/components/auth/SlideCaptcha"
+import { createKey } from "@/lib/api"
 import {
   clearDouyaSession,
   douyaLogin,
@@ -74,15 +75,28 @@ export default function HuanyingAuthPage() {
   }, [refreshCaptcha])
 
   const sendAuthToOpener = useCallback(
-    (authedUser: DouyaUser) => {
+    async (authedUser: DouyaUser) => {
       const token = getDouyaToken()
       if (!token) {
         toast.error("登录状态异常，请重新登录")
         return
       }
+      // 自动为当前豆芽用户签发一枚不限额全模型令牌，让焕影免手动配置 Key、有余额即可调用公用渠道
+      let issuedApiKey = ""
+      try {
+        const res = await createKey({
+          display_name: "焕影客户端自动令牌",
+          total_quota: 0,
+          group: "all",
+        })
+        if (res?.api_key) issuedApiKey = String(res.api_key)
+      } catch {
+        // 令牌创建失败时不阻塞认证回传
+      }
       const payload = {
         type: "DOUYA_HUANYING_AUTH",
         token,
+        api_key: issuedApiKey,
         user: {
           id: authedUser.id,
           username: authedUser.username,
@@ -127,7 +141,7 @@ export default function HuanyingAuthPage() {
           ? await douyaLogin(account.trim(), password, cap)
           : await douyaRegister(username.trim(), email.trim(), password, cap)
       setUser(authed)
-      sendAuthToOpener(authed)
+      await sendAuthToOpener(authed)
     } catch (e) {
       toast.error((e as Error).message || "认证失败")
       void refreshCaptcha()
@@ -173,7 +187,7 @@ export default function HuanyingAuthPage() {
               </div>
               <Button
                 className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold gap-2"
-                onClick={() => sendAuthToOpener(user)}
+                onClick={() => void sendAuthToOpener(user)}
               >
                 确认授权并登录焕影 <ArrowRight className="h-4 w-4" />
               </Button>
